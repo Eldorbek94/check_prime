@@ -1,3 +1,4 @@
+import { botToken, setup, webhook } from './bot.js';
 import page from '../../site/index.html';
 import tezsot_d from '../../site/img/tezsot-d.jpg';
 import tezsot_m from '../../site/img/tezsot-m.jpg';
@@ -24,7 +25,7 @@ const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
 async function lead(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-  if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!botToken(env) || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
 
   let d;
   try { d = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
@@ -50,7 +51,7 @@ async function lead(request, env) {
     `🕒 ${time}`,
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 
-  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+  const r = await fetch(`https://api.telegram.org/bot${botToken(env)}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ chat_id: env.CHAT_ID, text, disable_web_page_preview: true }),
@@ -63,8 +64,10 @@ async function lead(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/tg') return webhook(request, env, ctx);
+    if (url.pathname === '/tg/setup') return setup(request, env);
     if (url.pathname === '/api/lead') return lead(request, env);
     const img = IMG[url.pathname];
     if (img) return new Response(img, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } });
