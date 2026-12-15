@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veb-sayt yaratish xizmati</title>
+<meta name="claude:search" content="Veb-sayt yaratish xizmati uchun bir sahifali reklama sayti: xizmatlar, chegirmali narxlar, bajarilgan ishlardan namunalar, mobil ilovalar, Telegram botlar va AI yordamchilar. Oq fon, chuqur moviy-yashil rang bloklari, brauzer va telefon maketlari bilan bezatilgan. Landing page, korporativ sayt va zavodlarni raqamlashtirish narxlari ko'rsatilgan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#555c63,#9fb0b2);--teal:#0b5d63;--teal2:light-dark(#e6f1f1,#13292b);--rule:light-dark(#dde3e4,#22383a);--card:light-dark(#ffffff,#111d1f);--hot:#d6402b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-size:16px}
+.btn.o{background:transparent;color:var(--ink);border-color:currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 20px "Libre Caslon Text",serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:#fff;font:700 15px Inter;font-style:normal}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--ink)}
+header .btn{min-height:42px;padding:0 16px}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.tag{display:inline-block;background:var(--hot);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.facts b{display:block;font:400 30px "Libre Caslon Text",serif;color:var(--teal)}
+:root:not([data-theme=light]) .facts b{color:light-dark(var(--teal),#5fc3c9)}
+.facts span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+
+/* mockups */
+.stage{position:relative;aspect-ratio:1.15;min-height:320px}
+.brw{position:absolute;inset:0 12% 10% 0;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 30px 60px -20px rgba(11,93,99,.35);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--teal2);flex:none}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9d4d5}
+.bar i:first-child{background:#e46b5c}.bar i:nth-child(2){background:#e7b84b}.bar i:nth-child(3){background:#5cb87a}
+.bar s{flex:1;margin-left:10px;height:18px;border-radius:6px;background:var(--bg);text-decoration:none;font-size:11px;color:var(--mut);display:flex;align-items:center;padding:0 8px}
+.pg{flex:1;display:grid;grid-template-rows:auto 1fr;padding:16px;gap:14px}
+.pg .hd{background:var(--teal);color:#fff;border-radius:10px;padding:18px;display:grid;gap:8px}
+.pg .hd b{font:400 clamp(16px,2.2vw,24px)/1.1 "Libre Caslon Text",serif}
+.ln{height:8px;border-radius:4px;background:rgba(255,255,255,.45);width:70%}
+.ln.s{width:40%}
+.pg .hd em{display:inline-block;width:max-content;background:#fff;color:var(--teal);font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{border-radius:8px;background:var(--teal2);display:grid;align-content:end;padding:10px;gap:5px}
+.tiles div:before{content:"";height:36px;border-radius:6px;background:color-mix(in srgb,var(--teal) 30%,transparent)}
+.tiles div i{height:6px;border-radius:3px;background:var(--rule)}
+.phone{position:absolute;right:0;bottom:0;width:36%;aspect-ratio:.5;background:#14161a;border-radius:26px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.45)}
+.scr{height:100%;border-radius:19px;background:#eaf3f3;overflow:hidden;display:flex;flex-direction:column;font-size:11px;color:#14161a}
+.scr .top{background:var(--teal);color:#fff;padding:12px 10px 10px;font-weight:600;display:flex;gap:8px;align-items:center}
+.scr .top i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.msgs{flex:1;display:flex;flex-direction:column;gap:6px;padding:10px;justify-content:flex-end}
+.m{max-width:85%;padding:6px 9px;border-radius:10px;background:#fff;line-height:1.3}
+.m.me{align-self:flex-end;background:#cfe7e8}
+.ai{position:absolute;left:-4%;bottom:4%;background:var(--hot);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;box-shadow:0 12px 24px -10px rgba(214,64,43,.6)}
+
+/* sections */
+section{padding:80px 0}
+.sub{color:var(--mut);max-width:40em;font-size:17px;margin-bottom:36px}
+.band{background:var(--teal);color:#fff}
+.band .sub{color:#cfe3e4}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);border-radius:14px;overflow:hidden}
+.svc div{background:var(--bg);padding:26px}
+.svc svg{width:40px;height:40px;color:var(--teal);margin-bottom:14px}
+:root:not([data-theme=light]) .svc svg{color:light-dark(var(--teal),#5fc3c9)}
+.svc h3{margin-bottom:8px}
+.svc p{color:var(--mut);margin:0}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;align-items:stretch}
+.pc{background:#fff;color:#14161a;border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative}
+.pc.hl{outline:4px solid var(--hot)}
+.pc .off{position:absolute;top:-14px;right:20px;background:var(--hot);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}
+.pc h3{margin-bottom:6px}
+.pc .d{color:#555c63;font-size:15px}
+.old{text-decoration:line-through;color:#8a9196;font-size:18px;margin-top:18px}
+.new{font:400 clamp(34px,4vw,44px)/1 "Libre Caslon Text",serif;color:var(--teal);margin:4px 0 4px}
+.new small{font:600 16px Inter;color:#14161a}
+.pc ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;flex:1}
+.pc li{padding-left:26px;position:relative;font-size:15px}
+.pc li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:8px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.pc .btn{width:100%}
+.free{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;color:#14161a;border-radius:16px;padding:24px 28px}
+.free b.big{font:400 clamp(30px,4vw,42px) "Libre Caslon Text",serif;color:var(--hot)}
+.free p{margin:0;color:#555c63}
+.free h3{margin-bottom:4px}
+@media(max-width:700px){.free{grid-template-columns:minmax(0,1fr)}}
+.note{color:#cfe3e4;font-size:14px;margin-top:18px}
+
+/* portfolio */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filt button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:500 15px Inter;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.wk{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .2s}
+.wk:hover{transform:translateY(-4px)}
+.shot{aspect-ratio:16/10;padding:16px;display:grid;place-items:center}
+.wk .tx{padding:18px 20px 22px;border-top:1px solid var(--rule)}
+.wk .k{font-size:13px;font-weight:600;color:var(--teal)}
+:root:not([data-theme=light]) .wk .k{color:light-dark(var(--teal),#5fc3c9)}
+.wk h3{font-size:20px;margin:4px 0 6px}
+.wk p{color:var(--mut);font-size:15px;margin:0}
+.mini{width:100%;height:100%;background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);color:#14161a}
+.mini .b{height:16px;background:#eef1f2;display:flex;gap:4px;align-items:center;padding:0 7px;flex:none}
+.mini .b i{width:6px;height:6px;border-radius:50%;background:#c4cbcd}
+.mini .c{flex:1;padding:10px;display:grid;gap:7px;grid-template-rows:auto 1fr}
+.mini .h{border-radius:6px;padding:10px;color:#fff;font:400 14px/1.15 "Libre Caslon Text",serif;display:grid;gap:5px}
+.mini .h i{height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,.5)}
+.mini .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini .r span{border-radius:5px;background:#eef1f2}
+.ph{height:100%;aspect-ratio:.52;background:#14161a;border-radius:18px;padding:5px}
+.ph .in{height:100%;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#f3f6f6;color:#14161a;font-size:9px}
+.ph .t{padding:8px 7px 6px;color:#fff;font-weight:600}
+.ph .bd{flex:1;padding:7px;display:grid;gap:5px;align-content:start}
+.ph .bd span{height:22px;border-radius:5px;background:#fff}
+.ph .bd span.a{height:38px}
+.chat{width:min(100%,250px);height:100%;background:#eaf3f3;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;font-size:12px;color:#14161a;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.chat .m{font-size:12px}
+.dash{width:100%;height:100%;background:#0f1d1f;border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;gap:8px;color:#e8eeee;font-size:11px}
+.dash .kp{background:#18302f;border-radius:6px;padding:7px}
+.dash .kp b{display:block;font-size:16px;color:#5fc3c9}
+.dash .ch{grid-column:1/-1;background:#18302f;border-radius:6px;display:flex;align-items:flex-end;gap:5px;padding:8px}
+.dash .ch i{flex:1;background:#5fc3c9;border-radius:3px 3px 0 0}
+.sample{font-size:13px;color:var(--mut);margin-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--teal);padding-top:16px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{color:var(--mut);margin:0}
+
+/* digital */
+.dig .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.dig ul{padding:0;list-style:none;display:grid;gap:10px;margin:20px 0 26px}
+.dig li{padding-left:28px;position:relative}
+.dig li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid #5fc3c9;border-bottom:2.5px solid #5fc3c9;transform:rotate(-45deg)}
+.dig .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.dig .pr s{color:#9fc4c6;font-size:20px}
+.dig .pr b{font:400 clamp(36px,4.5vw,50px) "Libre Caslon Text",serif}
+.dig .pr span{background:var(--hot);padding:4px 10px;border-radius:6px;font-weight:600;font-size:14px}
+.dig .btn{background:#fff;color:var(--teal);border-color:#fff}
+.dig .dash{aspect-ratio:1.4;height:auto;font-size:13px;padding:18px;gap:12px}
+.dig .dash .kp b{font-size:24px}
+@media(max-width:900px){.dig .w{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ways{display:grid;gap:12px;margin-top:22px}
+.ways a{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;text-decoration:none}
+.ways a b{display:block}
+.ways a span{color:var(--mut);font-size:14px}
+.ways svg{width:28px;height:28px;color:var(--teal);flex:none}
+form{display:grid;gap:14px;background:var(--teal2);padding:28px;border-radius:16px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+#ok{display:none;background:var(--bg);border-radius:10px;padding:14px;font-size:15px}
+#ok pre{white-space:pre-wrap;font:14px/1.5 Inter;margin:8px 0}
+@media(max-width:900px){.ct .w{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule);padding:28px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="w">
+  <a class="logo" href="#top"><i>W</i>WebStudio</a>
+  <nav>
+   <a href="#xizmatlar">Xizmatlar</a>
+   <a href="#narxlar">Narxlar</a>
+   <a href="#ishlar">Ishlarimiz</a>
+   <a href="#raqamlashtirish">Raqamlashtirish</a>
+   <a href="#aloqa">Aloqa</a>
+  </nav>
+  <a class="btn" href="#aloqa">Buyurtma berish</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="w">
+  <div>
+   <span class="tag">Chegirma davom etmoqda — 50% gacha</span>
+   <h1>Biznesingiz uchun sayt, mobil ilova va AI yordamchi — tez va arzon</h1>
+   <p class="lead">Landing page 1 mln so'mdan, 10 sahifalik korporativ sayt 2 mln so'm. Zavod va korxonalarni raqamlashtirish $500 dan boshlanadi. Telegram botlar — hech qanday to'lovsiz, bepul ishlaydi.</p>
+   <div class="cta">
+    <a class="btn" href="#narxlar">Narxlarni ko'rish</a>
+    <a class="btn o" href="#ishlar">Ishlarimiz</a>
+   </div>
+   <div class="facts">
+    <div><b>1 mln</b><span>Landing page</span></div>
+    <div><b>2 mln</b><span>10 sahifali sayt</span></div>
+    <div><b>$500</b><span>Raqamlashtirish</span></div>
+    <div><b>0 so'm</b><span>Botlar uchun to'lov</span></div>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="brw">
+    <div class="bar"><i></i><i></i><i></i><s>sizning-biznesingiz.uz</s></div>
+    <div class="pg">
+     <div class="hd"><b>Sizning kompaniyangiz — internetda</b><span class="ln"></span><span class="ln s"></span><em>Buyurtma berish</em></div>
+     <div class="tiles"><div><i></i></div><div><i></i></div><div><i></i></div></div>
+    </div>
+   </div>
+   <div class="phone"><div class="scr">
+    <div class="top"><i>AI</i>Yordamchi bot</div>
+    <div class="msgs">
+     <div class="m">Assalomu alaykum! Sizga qanday yordam bera olaman?</div>
+     <div class="m me">Narxlar qancha?</div>
+     <div class="m">Landing page — 1 000 000 so'm (chegirmada) ✓</div>
+    </div>
+   </div></div>
+   <div class="ai">Bot — bepul ishlaydi</div>
+  </div>
+ </div>
+</div>
+
+<section id="xizmatlar" style="padding-top:40px">
+ <div class="w">
+  <h2>Nimalar qilamiz</h2>
+  <p class="sub">G'oyadan tortib ishga tushirishgacha — dizayn, dasturlash, hosting va qo'llab-quvvatlash bir joyda.</p>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section id="narxlar" class="band">
+ <div class="w">
+  <h2>Narxlar — hozir chegirmada</h2>
+  <p class="sub">Narxlar aniq, yashirin to'lovlarsiz. Chegirma muddati cheklangan — hoziroq buyurtma bering.</p>
+  <div class="prices" id="prices"></div>
+  <div class="free">
+   <b class="big">BEPUL</b>
+   <div><h3>Telegram botlar</h3><p>Botlar uchun hech qanday oylik to'lov yo'q — bepul ishlaydi. Buyurtma qabul qilish, savollarga javob, AI yordamchi.</p></div>
+   <a class="btn" href="#aloqa">Bot buyurtma qilish</a>
+  </div>
+  <p class="note">Narxlar so'mda, raqamlashtirish — AQSh dollarida. Yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+ </div>
+</section>
+
+<section id="ishlar">
+ <div class="w">
+  <h2>Qilgan ishlarimizdan namunalar</h2>
+  <p class="sub">Saytlar, mobil ilovalar, botlar va AI yordamchilar — har xil soha uchun.</p>
+  <div class="filt" id="filt"></div>
+  <div class="grid" id="grid"></div>
+  <p class="sample">Namuna loyihalar — haqiqiy portfolio rasmlari bilan almashtiriladi.</p>
+ </div>
+</section>
+
+<section id="raqamlashtirish" class="band dig">
+ <div class="w">
+  <div>
+   <h2>Zavod va korxonalarni raqamlashtirish</h2>
+   <p style="color:#cfe3e4;font-size:17px">Qog'oz va Excel o'rniga — yagona tizim. Ombor, ishlab chiqarish, sotuv va xodimlar nazorati bitta ekranda.</p>
+   <ul>
+    <li>Ombor va xomashyo hisobi real vaqtda</li>
+    <li>Ishlab chiqarish rejasi va smenalar nazorati</li>
+    <li>Sotuv, mijozlar bazasi (CRM) va hisobotlar</li>
+    <li>Rahbar uchun dashboard va Telegram bildirishnomalar</li>
+    <li>Xodimlar uchun mobil ilova</li>
+   </ul>
+   <div class="pr"><s>$1 500 dan</s><b>$500 dan</b><span>Chegirmada</span></div>
+   <a class="btn" href="#aloqa">Hoziroq raqamlashtiring</a>
+  </div>
+  <div class="dash" aria-hidden="true">
+   <div class="kp">Ishlab chiqarildi<b>12 480</b></div>
+   <div class="kp">Omborda<b>3 215</b></div>
+   <div class="kp">Buyurtmalar<b>86</b></div>
+   <div class="ch"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:95%"></i></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <h2>Qanday ishlaymiz</h2>
+  <p class="sub">To'rt oddiy qadam — va biznesingiz internetda.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="aloqa" class="ct" style="padding-top:20px">
+ <div class="w">
+  <div>
+   <h2>Loyihangizni boshlaymiz</h2>
+   <p class="sub" style="margin-bottom:0">Qo'ng'iroq qiling yoki yozing — 15 daqiqada javob beramiz va bepul maslahat beramiz.</p>
+   <div class="ways">
+    <a href="tel:+998900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+998 90 000 00 00</b><span>Telefon</span></div></a>
+    <a href="https://t.me/username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><div><b>@username</b><span>Telegram</span></div></a>
+   </div>
+  </div>
+  <form id="f">
+   <label>Ismingiz<input id="n" required autocomplete="name"></label>
+   <label>Telefon raqamingiz<input id="p" type="tel" required placeholder="+998" autocomplete="tel"></label>
+   <label>Xizmat
+    <select id="s">
+     <option>Landing page — 1 000 000 so'm</option>
+     <option>10 sahifalik sayt — 2 000 000 so'm</option>
+     <option>Korxonani raqamlashtirish — $500 dan</option>
+     <option>Mobil ilova</option>
+     <option>Telegram bot (bepul)</option>
+     <option>AI yordamchi</option>
+    </select>
+   </label>
+   <label>Izoh<textarea id="c" placeholder="Loyihangiz haqida qisqacha"></textarea></label>
+   <button class="btn" type="submit">Ariza tayyorlash</button>
+   <div id="ok" role="status"><b>Arizangiz tayyor.</b> Uni nusxalab Telegram orqali yuboring:<pre id="txt"></pre><button class="btn o" type="button" id="cp">Nusxalash</button></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>© 2026 WebStudio — veb-saytlar, mobil ilovalar, botlar va AI yordamchilar</span><span>Toshkent, O'zbekiston</span></div></footer>
+
+<script>
+{
+const ic={
+ web:'<path d="M3 5h18v14H3z"/><path d="M3 9h18"/>',
+ site:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>',
+ mob:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/>',
+ ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
+ fac:'<path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>`;
+
+document.getElementById('svc').innerHTML=[
+ ['web','Landing page','Bitta sahifali sotuvchi sayt: reklama, aksiya yoki bitta mahsulot uchun.'],
+ ['site','Korporativ sayt','10 sahifagacha: kompaniya, xizmatlar, katalog, blog, aloqa.'],
+ ['mob','Mobil ilovalar','Android va iOS uchun ilovalar: do\'kon, yetkazib berish, xizmatlar.'],
+ ['bot','Telegram botlar','Buyurtma, to\'lov, so\'rovnoma botlari — bepul ishlaydi.'],
+ ['ai','AI yordamchilar','Mijozlarga 24/7 javob beruvchi aqlli yordamchi sayt va Telegramda.'],
+ ['fac','Raqamlashtirish','Zavod va korxonalar uchun ombor, ishlab chiqarish va CRM tizimlari.']
+].map(([k,t,d])=>`<div>${svg(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+document.getElementById('prices').innerHTML=[
+ {t:'Landing page',d:'Bitta sahifali sotuvchi sayt',o:'1 500 000',n:'1 000 000',u:"so'm",off:'−33%',f:['Zamonaviy dizayn','Mobilga moslashgan','Ariza formasi va Telegramga xabar','Domen va hostingga ulash','3–5 kunda tayyor']},
+ {t:'Katta sayt — 10 sahifa',d:'Kompaniya yoki do\'kon uchun',o:'4 000 000',n:'2 000 000',u:"so'm",off:'−50%',hl:1,f:['10 tagacha sahifa','Admin panel — o\'zingiz tahrirlaysiz','Katalog yoki xizmatlar bo\'limi','SEO — Google va Yandex uchun','Uz / Ru tillarda']},
+ {t:'Zavod va korxona',d:'To\'liq raqamlashtirish',o:'$1 500 dan',n:'$500',u:'dan',off:'−66%',f:['Ombor va ishlab chiqarish hisobi','CRM va sotuv nazorati','Rahbar uchun dashboard','Xodimlar uchun mobil ilova','O\'qitish va qo\'llab-quvvatlash']}
+].map(p=>`<div class="pc${p.hl?' hl':''}"><span class="off">${p.off}</span><h3>${p.t}</h3><div class="d">${p.d}</div><div class="old">${p.o}${p.u==="so'm"?" so'm":''}</div><div class="new">${p.n} <small>${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#aloqa">Buyurtma berish</a></div>`).join('');
+
+const web=(c,t)=>`<div class="mini"><div class="b"><i></i><i></i><i></i></div><div class="c"><div class="h" style="background:${c}">${t}<i></i></div><div class="r"><span></span><span></span><span></span></div></div></div>`;
+const app=(c,t)=>`<div class="ph"><div class="in"><div class="t" style="background:${c}">${t}</div><div class="bd"><span class="a"></span><span></span><span></span><span></span></div></div></div>`;
+const bot=(a,b,c)=>`<div class="chat"><div class="m">${a}</div><div class="m me">${b}</div><div class="m">${c}</div></div>`;
+const dash='<div class="dash"><div class="kp">Ishlab chiqarish<b>98%</b></div><div class="kp">Ombor<b>3 215</b></div><div class="kp">Buyurtma<b>86</b></div><div class="ch"><i style="height:40%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:95%"></i></div></div>';
+
+const works=[
+ {g:'Saytlar',bg:'#e9f2ef',s:web('#0b5d63','Stomatologiya klinikasi'),k:'Landing page',t:'Stomatologiya klinikasi',d:'Onlayn qabulga yozilish, narxlar va shifokorlar.'},
+ {g:'Saytlar',bg:'#f6ece6',s:web('#b4532a','Milliy taomlar restorani'),k:'Korporativ sayt',t:'Restoran va yetkazib berish',d:'Menyu, stol band qilish va buyurtma.'},
+ {g:'Saytlar',bg:'#e8edf4',s:web('#26466d','Qurilish kompaniyasi'),k:'10 sahifali sayt',t:'Qurilish kompaniyasi',d:'Loyihalar, kvartiralar katalogi, kalkulyator.'},
+ {g:'Mobil ilovalar',bg:'#eef0e6',s:app('#3f6b2a','Fresh Market'),k:'Mobil ilova',t:'Oziq-ovqat do\'koni ilovasi',d:'Katalog, savat, to\'lov va kuryer kuzatuvi.'},
+ {g:'Mobil ilovalar',bg:'#f1e9f0',s:app('#7a2f5c','Beauty Salon'),k:'Mobil ilova',t:'Go\'zallik saloni',d:'Ustaga yozilish, eslatmalar, bonuslar.'},
+ {g:'Botlar',bg:'#e6f1f1',s:bot('Menyuni tanlang 🍕','Pitsa, 2 ta','Buyurtma qabul qilindi! 30 daqiqada yetkaziladi.'),k:'Telegram bot · bepul',t:'Buyurtma qabul qiluvchi bot',d:'Kafe uchun: menyu, savat va kuryerga xabar.'},
+ {g:'AI yordamchilar',bg:'#ecebf3',s:bot('Salom! Men AI yordamchiman.','Kredit shartlari qanday?','Yillik 22%, muddat 36 oygacha. Ariza qoldirasizmi?'),k:'AI yordamchi',t:'Mijozlar uchun AI operator',d:'Sayt va Telegramda 24/7 savollarga javob beradi.'},
+ {g:'Raqamlashtirish',bg:'#e3ecec',s:dash,k:'Raqamlashtirish',t:'Tekstil fabrikasi tizimi',d:'Ombor, smenalar va ishlab chiqarish nazorati.'},
+ {g:'Botlar',bg:'#f3efe4',s:bot('Ish vaqti: 9:00–18:00','Navbatga yozilmoqchiman','Ertaga 10:30 bo\'sh. Tasdiqlaysizmi?'),k:'Telegram bot · bepul',t:'Navbat va yozilish boti',d:'Klinika va salonlar uchun avtomatik yozilish.'}
+];
+const cats=['Barchasi',...new Set(works.map(w=>w.g))];
+let cur='Barchasi';
+const fl=document.getElementById('filt'),gr=document.getElementById('grid');
+const draw=()=>{
+ fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ gr.innerHTML=works.filter(w=>cur==='Barchasi'||w.g===cur).map(w=>`<article class="wk"><div class="shot" style="background:${w.bg}">${w.s}</div><div class="tx"><div class="k">${w.k}</div><h3>${w.t}</h3><p>${w.d}</p></div></article>`).join('');
+};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw();});
+draw();
+
+document.getElementById('steps').innerHTML=[
+ ['Ariza','Siz yozasiz — biz 15 daqiqada bog\'lanamiz.'],
+ ['Kelishuv','Vazifa, muddat va narxni aniq kelishamiz.'],
+ ['Ishlab chiqish','Dizayn va dasturlash — har bosqichni ko\'rsatamiz.'],
+ ['Ishga tushirish','Sayt yoki ilova ishga tushadi, qo\'llab-quvvatlaymiz.']
+].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const f=document.getElementById('f'),ok=document.getElementById('ok'),txt=document.getElementById('txt');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ txt.textContent=`Ism: ${v('n')}\nTelefon: ${v('p')}\nXizmat: ${v('s')}${v('c')?'\nIzoh: '+v('c'):''}`;
+ ok.style.display='block';
+});
+document.getElementById('cp').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Nusxalandi';}catch{e.target.textContent='Qo\'lda nusxalang';}
+});
+}
+</script>
+</body>
+</html>
