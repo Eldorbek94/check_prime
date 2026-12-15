@@ -41,8 +41,8 @@ function who(u) {
 }
 
 export async function setup(request, env) {
-  const token = env.VS_BOT_TOKEN;
-  if (!token) return new Response('VS_BOT_TOKEN sozlanmagan', { status: 503 });
+  const token = botToken(env);
+  if (!token) return new Response('BOT_TOKEN sozlanmagan', { status: 503 });
   const url = new URL(request.url);
   const res = await tg(token, 'setWebhook', {
     url: `${url.origin}/tg`,
@@ -58,7 +58,7 @@ export async function setup(request, env) {
 }
 
 export async function webhook(request, env, ctx) {
-  const token = env.VS_BOT_TOKEN;
+  const token = botToken(env);
   if (!token || request.method !== 'POST') return new Response('no', { status: 404 });
   if (request.headers.get('x-telegram-bot-api-secret-token') !== (await hookSecret(token)))
     return new Response('forbidden', { status: 403 });
