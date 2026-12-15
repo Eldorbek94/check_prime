@@ -28,7 +28,7 @@ Biz veb-saytlar, mobil ilovalar, Telegram botlar va AI yordamchilar yaratamiz.
 • Landing page — 1 000 000 so'm (1 500 000 o'rniga)
 • 10 sahifalik sayt — 2 000 000 so'm (−50%)
 • Zavod/korxonani raqamlashtirish — $500 dan
-• Telegram botlar — bepul ishlaydi
+• Telegram botlar — 300 000 so'mdan (ishlashi bepul, oylik to'lov yo'q)
 
 ✍️ Savolingiz yoki buyurtmangizni shu yerga yozing — tez orada javob beramiz.
 📞 +998 99 001 45 07`;
