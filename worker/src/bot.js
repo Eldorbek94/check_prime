@@ -33,6 +33,22 @@ Biz veb-saytlar, mobil ilovalar, Telegram botlar va AI yordamchilar yaratamiz.
 ✍️ Savolingiz yoki buyurtmangizni shu yerga yozing — tez orada javob beramiz.
 📞 +998 99 001 45 07`;
 
+const WELCOME_RU = `Здравствуйте! 👋
+Мы создаём сайты, мобильные приложения, Telegram-ботов и AI-помощников.
+
+🔥 Со скидкой:
+• Лендинг — 1 000 000 сум (вместо 1 500 000)
+• Сайт на 10 страниц — 2 000 000 сум (−50%)
+• Цифровизация завода/предприятия — от $500
+• Telegram-боты — от 300 000 сум (работают бесплатно, без абонентской платы)
+
+✍️ Напишите ваш вопрос или заказ сюда — скоро ответим.
+📞 +998 99 001 45 07`;
+
+const KB_RU = { inline_keyboard: [[{ text: '🌐 Открыть сайт', url: SITE + '/ru' }, { text: '💰 Цены', url: SITE + '/ru#narxlar' }]] };
+
+const isRu = (u) => /^(ru|uk|be|kk)/.test(u?.language_code || '');
+
 const KB = { inline_keyboard: [[{ text: '🌐 Saytni ochish', url: SITE }, { text: '💰 Narxlar', url: SITE + '/#narxlar' }]] };
 
 function who(u) {
@@ -84,7 +100,8 @@ async function handle(m, env, token) {
   }
 
   if (m.text && m.text.startsWith('/start')) {
-    await tg(token, 'sendMessage', { chat_id: m.chat.id, text: WELCOME, reply_markup: KB });
+    const ru = isRu(m.from);
+    await tg(token, 'sendMessage', { chat_id: m.chat.id, text: ru ? WELCOME_RU : WELCOME, reply_markup: ru ? KB_RU : KB });
     return tg(token, 'sendMessage', { chat_id: owner, text: `🔔 Botga yangi mijoz kirdi\n\n${who(m.from)}` });
   }
 
@@ -103,5 +120,5 @@ async function handle(m, env, token) {
       await tg(token, 'forwardMessage', { chat_id: owner, from_chat_id: m.chat.id, message_id: m.message_id });
     }
   }
-  await tg(token, 'sendMessage', { chat_id: m.chat.id, text: '✅ Xabaringiz qabul qilindi! Tez orada javob beramiz.' });
+  await tg(token, 'sendMessage', { chat_id: m.chat.id, text: isRu(m.from) ? '✅ Сообщение получено! Скоро ответим.' : '✅ Xabaringiz qabul qilindi! Tez orada javob beramiz.' });
 }

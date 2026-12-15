@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Создание сайтов, ботов и приложений</title>
+<meta name="claude:search" content="Русская версия. Veb-sayt yaratish xizmati uchun bir sahifali reklama sayti: xizmatlar, chegirmali narxlar, bajarilgan ishlardan namunalar, mobil ilovalar, Telegram botlar va AI yordamchilar. Iliq oq fon, yorqin to'q sariq, pushti va sariq rang bloklari, Unbounded shrifti va animatsiyalar, brauzer va telefon maketlari bilan bezatilgan. Landing page, korporativ sayt va zavodlarni raqamlashtirish narxlari ko'rsatilgan. Bizning mahsulotlar bo'limida TezSot, TrendUp va Texttovoise saytlarining kompyuter va telefondagi skrinshotlari bor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#170d1f);--ink:light-dark(#1d1230,#fbefe6);--mut:light-dark(#6b5a66,#c7b3bf);--teal:#f2441d;--teal2:light-dark(#fff0e2,#2a1a33);--rule:light-dark(#f1dfcf,#3a2640);--card:light-dark(#ffffff,#21142b);--hot:#ff2d87;--sun:#ffc531;--plum:#2b1145}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.msgs .m{opacity:1;transform:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px)}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s;text-decoration:none;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-size:16px}
+.btn.o{background:transparent;color:var(--ink);border-color:currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 20px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--hot));display:grid;place-items:center;color:#fff;font:700 15px Manrope;font-style:normal}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--ink)}
+.lng{display:inline-grid;place-items:center;min-width:44px;min-height:40px;border-radius:999px;border:1.5px solid var(--rule);font-weight:800;font-size:14px;text-decoration:none}
+.lng:hover{border-color:var(--teal);color:var(--teal)}
+@media(max-width:860px){.lng{margin-left:auto}header .lng+.btn{margin-left:0}}
+header .btn{min-height:42px;padding:0 16px;white-space:nowrap}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.tag{display:inline-block;background:var(--hot);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.facts b{display:block;font:800 30px Unbounded,sans-serif;color:var(--teal)}
+:root:not([data-theme=light]) .facts b{color:light-dark(var(--teal),var(--sun))}
+.facts span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+
+/* mockups */
+.stage{position:relative;aspect-ratio:1.15;min-height:320px}
+.brw{position:absolute;inset:0 12% 10% 0;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 30px 60px -20px rgba(242,68,29,.35);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--teal2);flex:none}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9d4d5}
+.bar i:first-child{background:#e46b5c}.bar i:nth-child(2){background:#e7b84b}.bar i:nth-child(3){background:#5cb87a}
+.bar s{flex:1;margin-left:10px;height:18px;border-radius:6px;background:var(--bg);text-decoration:none;font-size:11px;color:var(--mut);display:flex;align-items:center;padding:0 8px}
+.pg{flex:1;display:grid;grid-template-rows:auto 1fr;padding:16px;gap:14px}
+.pg .hd{background:var(--teal);color:#fff;border-radius:10px;padding:18px;display:grid;gap:8px}
+.pg .hd b{font:700 clamp(16px,2.2vw,24px)/1.1 Unbounded,sans-serif}
+.ln{height:8px;border-radius:4px;background:rgba(255,255,255,.45);width:70%}
+.ln.s{width:40%}
+.pg .hd em{display:inline-block;width:max-content;background:#fff;color:var(--teal);font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{border-radius:8px;background:var(--teal2);display:grid;align-content:end;padding:10px;gap:5px}
+.tiles div:before{content:"";height:36px;border-radius:6px;background:color-mix(in srgb,var(--teal) 30%,transparent)}
+.tiles div i{height:6px;border-radius:3px;background:var(--rule)}
+.phone{position:absolute;right:0;bottom:0;width:36%;aspect-ratio:.5;background:#14161a;border-radius:26px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.45)}
+.scr{height:100%;border-radius:19px;background:#fff3e8;overflow:hidden;display:flex;flex-direction:column;font-size:11px;color:#14161a}
+.scr .top{background:var(--teal);color:#fff;padding:12px 10px 10px;font-weight:600;display:flex;gap:8px;align-items:center}
+.scr .top i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.msgs{flex:1;display:flex;flex-direction:column;gap:6px;padding:10px;justify-content:flex-end}
+.m{max-width:85%;padding:6px 9px;border-radius:10px;background:#fff;line-height:1.3}
+.m.me{align-self:flex-end;background:#ffd9c2}
+.ai{position:absolute;left:-4%;bottom:4%;background:var(--hot);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;box-shadow:0 12px 24px -10px rgba(214,64,43,.6)}
+
+/* sections */
+section{padding:80px 0}
+.sub{color:var(--mut);max-width:40em;font-size:17px;margin-bottom:36px}
+.band{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.band .sub{color:#ffe7d6}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);border-radius:14px;overflow:hidden}
+.svc div{background:var(--bg);padding:26px}
+.svc svg{width:40px;height:40px;color:var(--teal);margin-bottom:14px}
+:root:not([data-theme=light]) .svc svg{color:light-dark(var(--teal),var(--sun))}
+.svc h3{margin-bottom:8px}
+.svc p{color:var(--mut);margin:0}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;align-items:stretch}
+.pc{background:#fff;color:#14161a;border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative}
+.pc.hl{outline:4px solid var(--hot)}
+.pc .off{position:absolute;top:-14px;right:20px;background:var(--hot);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}
+.pc h3{margin-bottom:6px}
+.pc .d{color:#555c63;font-size:15px}
+.old{text-decoration:line-through;color:#8a9196;font-size:18px;margin-top:18px}
+.new{font:800 clamp(34px,4vw,44px)/1 Unbounded,sans-serif;color:var(--teal);margin:4px 0 4px}
+.new small{font:600 16px Manrope;color:#14161a}
+.pc ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;flex:1}
+.pc li{padding-left:26px;position:relative;font-size:15px}
+.pc li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:8px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.pc .btn{width:100%}
+.free{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;color:#14161a;border-radius:16px;padding:24px 28px}
+.free b.big{font:800 clamp(30px,4vw,42px) Unbounded,sans-serif;color:var(--hot)}
+.free p{margin:0;color:#555c63}
+.free h3{margin-bottom:4px}
+@media(max-width:700px){.free{grid-template-columns:minmax(0,1fr)}}
+.note{color:#ffe7d6;font-size:14px;margin-top:18px}
+
+/* portfolio */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filt button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:500 15px Manrope;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.wk{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .2s}
+.wk:hover{transform:translateY(-4px)}
+.shot{aspect-ratio:16/10;padding:16px;display:grid;place-items:center}
+.wk .tx{padding:18px 20px 22px;border-top:1px solid var(--rule)}
+.wk .k{font-size:13px;font-weight:600;color:var(--teal)}
+:root:not([data-theme=light]) .wk .k{color:light-dark(var(--teal),var(--sun))}
+.wk h3{font-size:20px;margin:4px 0 6px}
+.wk p{color:var(--mut);font-size:15px;margin:0}
+.mini{width:100%;height:100%;background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);color:#14161a}
+.mini .b{height:16px;background:#eef1f2;display:flex;gap:4px;align-items:center;padding:0 7px;flex:none}
+.mini .b i{width:6px;height:6px;border-radius:50%;background:#c4cbcd}
+.mini .c{flex:1;padding:10px;display:grid;gap:7px;grid-template-rows:auto 1fr}
+.mini .h{border-radius:6px;padding:10px;color:#fff;font:700 14px/1.15 Unbounded,sans-serif;display:grid;gap:5px}
+.mini .h i{height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,.5)}
+.mini .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini .r span{border-radius:5px;background:#eef1f2}
+.ph{height:100%;aspect-ratio:.52;background:#14161a;border-radius:18px;padding:5px}
+.ph .in{height:100%;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#f3f6f6;color:#14161a;font-size:9px}
+.ph .t{padding:8px 7px 6px;color:#fff;font-weight:600}
+.ph .bd{flex:1;padding:7px;display:grid;gap:5px;align-content:start}
+.ph .bd span{height:22px;border-radius:5px;background:#fff}
+.ph .bd span.a{height:38px}
+.chat{width:min(100%,250px);height:100%;background:#fff3e8;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;font-size:12px;color:#14161a;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.chat .m{font-size:12px}
+.dash{width:100%;height:100%;background:#2b1145;border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;gap:8px;color:#e8eeee;font-size:11px}
+.dash .kp{background:#43205f;border-radius:6px;padding:7px}
+.dash .kp b{display:block;font-size:16px;color:var(--sun)}
+.dash .ch{grid-column:1/-1;background:#43205f;border-radius:6px;display:flex;align-items:flex-end;gap:5px;padding:8px}
+.dash .ch i{flex:1;background:var(--sun);border-radius:3px 3px 0 0}
+.sample{font-size:13px;color:var(--mut);margin-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--teal);padding-top:16px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{color:var(--mut);margin:0}
+
+/* digital */
+.dig .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.dig{background:var(--plum)}
+.dig ul{padding:0;list-style:none;display:grid;gap:10px;margin:20px 0 26px}
+.dig li{padding-left:28px;position:relative}
+.dig li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--sun);border-bottom:2.5px solid var(--sun);transform:rotate(-45deg)}
+.dig .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.dig .pr s{color:#ffcfb8;font-size:20px}
+.dig .pr b{color:var(--sun);font:800 clamp(36px,4.5vw,50px) Unbounded,sans-serif}
+.dig .pr span{background:var(--hot);padding:4px 10px;border-radius:6px;font-weight:600;font-size:14px}
+.dig .btn{background:var(--sun);color:#1d1230;border-color:var(--sun)}
+.dig .dash{aspect-ratio:1.4;height:auto;font-size:13px;padding:18px;gap:12px}
+.dig .dash .kp b{font-size:24px}
+@media(max-width:900px){.dig .w{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ways{display:grid;gap:12px;margin-top:22px}
+.ways a{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;text-decoration:none}
+.ways a b{display:block}
+.ways a span{color:var(--mut);font-size:14px}
+.ways svg{width:28px;height:28px;color:var(--teal);flex:none}
+form{display:grid;gap:14px;background:var(--teal2);padding:28px;border-radius:16px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+#ok{display:none;background:var(--bg);border-radius:10px;padding:14px;font-size:15px}
+#ok pre{white-space:pre-wrap;font:14px/1.5 Manrope;margin:8px 0}
+@media(max-width:900px){.ct .w{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule);padding:28px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* yorqin animatsiyalar */
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--hot),#ff9d00,var(--teal));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(242,68,29,.7)}
+.tag{animation:pl 2s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.05);box-shadow:0 0 0 8px rgba(255,45,135,.15)}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;z-index:-1;animation:bl 14s ease-in-out infinite alternate}
+.blob.a{width:420px;height:420px;background:var(--sun);right:-80px;top:-60px}
+.blob.b{width:360px;height:360px;background:var(--hot);right:28%;bottom:-120px;animation-delay:-5s;opacity:.3}
+.blob.c{width:300px;height:300px;background:var(--teal);left:-120px;top:30%;animation-delay:-9s;opacity:.25}
+@keyframes bl{to{transform:translate(-60px,40px) scale(1.15)}}
+.brw{animation:fl 7s ease-in-out infinite}
+.phone{animation:fl 6s ease-in-out infinite reverse}
+.ai{animation:fl 5s ease-in-out infinite;background:linear-gradient(135deg,var(--hot),var(--teal))}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.msgs .m{opacity:0;transform:translateY(8px);animation:pop .5s forwards}
+.msgs .m:nth-child(1){animation-delay:.6s}.msgs .m:nth-child(2){animation-delay:1.6s}.msgs .m:nth-child(3){animation-delay:2.6s}
+@keyframes pop{to{opacity:1;transform:none}}
+.mq{background:var(--sun);color:#1d1230;overflow:hidden;padding:16px 0;transform:rotate(-1.5deg);margin:10px -10px 30px}
+.mq div{display:flex;gap:40px;width:max-content;animation:mq 28s linear infinite;font:700 20px Unbounded,sans-serif;white-space:nowrap}
+.mq span:after{content:"✦";margin-left:40px;color:var(--teal)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.svc div{transition:background .25s}
+.svc div:hover{background:var(--teal2)}
+.svc svg{transition:transform .3s}
+.svc div:hover svg{transform:rotate(-8deg) scale(1.15)}
+.pc{transition:transform .3s,box-shadow .3s,opacity .7s}
+.pc:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
+.pc .off{animation:pl 2.4s ease-in-out infinite}
+.band:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--sun);opacity:.2;right:-160px;top:-200px;filter:blur(30px)}
+.dig:before{background:var(--hot)}
+.band>.w{position:relative}
+.ch i{transform-origin:bottom;transform:scaleY(.05);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ch.in i{transform:none}
+.steps div{border-top:4px solid;border-image:linear-gradient(90deg,var(--teal),var(--hot)) 1}
+.wk:hover{box-shadow:0 20px 40px -20px rgba(242,68,29,.5)}
+
+/* mahsulotlar */
+.prods{display:grid;gap:90px}
+.pr2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:center}
+.pr2:nth-child(even) .vis{order:2}
+.vis{position:relative;padding:0 10% 60px 0}
+.dsk{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--rule);box-shadow:0 40px 70px -30px rgba(43,17,69,.45)}
+.dsk .bar{background:var(--teal2)}
+.dsk img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.mob{position:absolute;right:0;bottom:0;width:30%;background:#1d1230;border-radius:30px;padding:7px;box-shadow:0 30px 50px -18px rgba(0,0,0,.55);animation:fl 6s ease-in-out infinite}
+.mob img{display:block;width:100%;height:auto;aspect-ratio:390/780;object-fit:cover;object-position:top;border-radius:24px}
+.pr2 .k{display:inline-block;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;color:#fff;margin-bottom:14px}
+.pr2 h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:12px}
+.pr2 p{color:var(--mut);font-size:17px}
+.pr2 ul{padding:0;list-style:none;display:grid;gap:8px;margin:16px 0 24px}
+.pr2 li{padding-left:26px;position:relative}
+.pr2 li:before{content:"";position:absolute;left:0;top:7px;width:13px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+@media(max-width:900px){.pr2{grid-template-columns:minmax(0,1fr);gap:28px}.pr2:nth-child(even) .vis{order:0}}
+/* katta chegirmalar */
+.tag{font-size:clamp(16px,2vw,20px);padding:10px 20px;font-weight:800}
+.pc .off{top:-30px;right:12px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 21px Unbounded,sans-serif;background:var(--hot);box-shadow:0 10px 24px -8px rgba(255,45,135,.7);transform:rotate(-10deg)}
+.pc{padding-top:40px}
+.old{font-size:22px;font-weight:700;text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.save{display:inline-block;background:var(--sun);color:#1d1230;font-weight:800;padding:6px 12px;border-radius:8px;font-size:15px;margin-top:4px;width:max-content}
+.dig .pr span{font-size:20px;padding:8px 16px;font-weight:800;animation:pl 2s ease-in-out infinite}
+.dig .pr s{font-size:26px;text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.sale{background:var(--hot);color:#fff;text-align:center;padding:18px 20px;font:800 clamp(18px,2.6vw,28px)/1.2 Unbounded,sans-serif}
+.sale b{color:var(--sun)}
+h1{font-size:clamp(28px,3.4vw,42px)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="w">
+  <a class="logo" href="#top"><i>W</i>WebStudio</a>
+  <nav>
+   <a href="#xizmatlar">Услуги</a>
+   <a href="#narxlar">Цены</a>
+   <a href="#mahsulotlar">Продукты</a>
+   <a href="#ishlar">Портфолио</a>
+   <a href="#raqamlashtirish">Цифровизация</a>
+   <a href="#aloqa">Контакты</a>
+  </nav>
+  <a class="lng" href="/" hreflang="uz">UZ</a>
+  <a class="btn" href="#aloqa">Заказать</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <i class="blob a"></i><i class="blob b"></i><i class="blob c"></i>
+ <div class="w">
+  <div>
+   <span class="tag">Скидки до 50% — успейте</span>
+   <h1><em>Сайт, мобильное приложение и AI-помощник</em> для вашего бизнеса — быстро и недорого</h1>
+   <p class="lead">Лендинг от 1 млн сум, корпоративный сайт на 10 страниц — 2 млн сум. Цифровизация заводов и предприятий — от $500. Telegram-боты от 300 тыс. сум — работают без абонентской платы.</p>
+   <div class="cta">
+    <a class="btn" href="#narxlar">Смотреть цены</a>
+    <a class="btn o" href="#ishlar">Наши работы</a>
+   </div>
+   <div class="facts">
+    <div><b>1 млн</b><span>Лендинг</span></div>
+    <div><b>2 млн</b><span>Сайт на 10 страниц</span></div>
+    <div><b>$500</b><span>Цифровизация</span></div>
+    <div><b>300 тыс.</b><span>Telegram-бот</span></div>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="brw">
+    <div class="bar"><i></i><i></i><i></i><s>vash-biznes.uz</s></div>
+    <div class="pg">
+     <div class="hd"><b>Ваша компания — в интернете</b><span class="ln"></span><span class="ln s"></span><em>Заказать</em></div>
+     <div class="tiles"><div><i></i></div><div><i></i></div><div><i></i></div></div>
+    </div>
+   </div>
+   <div class="phone"><div class="scr">
+    <div class="top"><i>AI</i>Бот-помощник</div>
+    <div class="msgs">
+     <div class="m">Здравствуйте! Чем могу помочь?</div>
+     <div class="m me">Сколько стоит?</div>
+     <div class="m">Лендинг — 1 000 000 сум (со скидкой) ✓</div>
+    </div>
+   </div></div>
+   <div class="ai">Бот — от 300 тыс. сум</div>
+  </div>
+ </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div><span>Лендинги</span><span>Корпоративные сайты</span><span>Мобильные приложения</span><span>Telegram-боты — от 300 тыс. сум</span><span>AI-помощники</span><span>Цифровизация</span><span>SEO</span><span>Дизайн</span><span>Лендинги</span><span>Корпоративные сайты</span><span>Мобильные приложения</span><span>Telegram-боты — от 300 тыс. сум</span><span>AI-помощники</span><span>Цифровизация</span><span>SEO</span><span>Дизайн</span></div></div>
+
+<section id="xizmatlar" style="padding-top:40px">
+ <div class="w">
+  <h2>Что мы делаем</h2>
+  <p class="sub">От идеи до запуска — дизайн, разработка, хостинг и поддержка в одном месте.</p>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<div class="sale">СКИДКИ: Лендинг <b>1 млн</b> · Сайт на 10 страниц <b>−50%</b> · Цифровизация <b>от $500</b></div>
+<section id="narxlar" class="band">
+ <div class="w">
+  <h2>Цены — сейчас со скидкой</h2>
+  <p class="sub">Честные цены без скрытых платежей. Скидка ограничена по времени — закажите сейчас.</p>
+  <div class="prices" id="prices"></div>
+  <div class="free">
+   <b class="big"><small style="display:block;font:700 15px Manrope,sans-serif;color:#6b5a66">от</small>300 тыс.</b>
+   <div><h3>Telegram-боты</h3><p>Простые боты — от 300 000 сум, стоимость сложных обсуждается. После запуска бот работает бесплатно — без абонентской платы. Приём заказов, ответы на вопросы, AI-помощник.</p></div>
+   <a class="btn" href="#aloqa">Заказать бота</a>
+  </div>
+  <p class="note">Цены в сумах, цифровизация — в долларах США. Итоговая стоимость зависит от объёма проекта.</p>
+ </div>
+</section>
+
+<section id="mahsulotlar">
+ <div class="w">
+  <h2>Наши продукты</h2>
+  <p class="sub">Проекты, которые мы создали и которые уже работают — на компьютере и на телефоне.</p>
+  <div class="prods" id="prods"></div>
+ </div>
+</section>
+
+<section id="ishlar">
+ <div class="w">
+  <h2>Примеры наших работ</h2>
+  <p class="sub">Сайты, мобильные приложения, боты и AI-помощники для разных сфер.</p>
+  <div class="filt" id="filt"></div>
+  <div class="grid" id="grid"></div>
+  <p class="sample">Примеры проектов — будут заменены реальными скриншотами портфолио.</p>
+ </div>
+</section>
+
+<section id="raqamlashtirish" class="band dig">
+ <div class="w">
+  <div>
+   <h2>Цифровизация заводов и предприятий</h2>
+   <p style="color:#ffe7d6;font-size:17px">Вместо бумаги и Excel — единая система. Склад, производство, продажи и контроль сотрудников на одном экране.</p>
+   <ul>
+    <li>Учёт склада и сырья в реальном времени</li>
+    <li>План производства и контроль смен</li>
+    <li>Продажи, база клиентов (CRM) и отчёты</li>
+    <li>Дашборд для руководителя и уведомления в Telegram</li>
+    <li>Мобильное приложение для сотрудников</li>
+   </ul>
+   <div class="pr"><s>от $1 500</s><b>от $500</b><span>Со скидкой</span></div>
+   <a class="btn" href="#aloqa">Оцифровать сейчас</a>
+  </div>
+  <div class="dash" aria-hidden="true">
+   <div class="kp">Произведено<b>12 480</b></div>
+   <div class="kp">На складе<b>3 215</b></div>
+   <div class="kp">Заказы<b>86</b></div>
+   <div class="ch"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:95%"></i></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <h2>Как мы работаем</h2>
+  <p class="sub">Четыре простых шага — и ваш бизнес в интернете.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="aloqa" class="ct" style="padding-top:20px">
+ <div class="w">
+  <div>
+   <h2>Начнём ваш проект</h2>
+   <p class="sub" style="margin-bottom:0">Позвоните или напишите — ответим за 15 минут и бесплатно проконсультируем.</p>
+   <div class="ways">
+    <a href="tel:+998990014507"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+998 99 001 45 07</b><span>Телефон</span></div></a>
+    <a href="https://t.me/vebsaytyaratishbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><div><b>@vebsaytyaratishbot</b><span>Telegram-бот</span></div></a>
+   </div>
+  </div>
+  <form id="f">
+   <label>Ваше имя<input id="n" required autocomplete="name"></label>
+   <label>Номер телефона<input id="p" type="tel" required placeholder="+998" autocomplete="tel"></label>
+   <label>Услуга
+    <select id="s">
+     <option>Лендинг — 1 000 000 сум</option>
+     <option>Сайт на 10 страниц — 2 000 000 сум</option>
+     <option>Цифровизация предприятия — от $500</option>
+     <option>Мобильное приложение</option>
+     <option>Telegram-бот — от 300 000 сум</option>
+     <option>AI-помощник</option>
+    </select>
+   </label>
+   <label>Комментарий<textarea id="c" placeholder="Коротко о вашем проекте"></textarea></label>
+   <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <button class="btn" type="submit" id="sb">Отправить заявку</button>
+   <div id="done" role="status" style="display:none;background:var(--bg);border-radius:10px;padding:14px;font-size:15px"><b>Спасибо! Заявка принята.</b> Мы скоро с вами свяжемся.</div>
+   <div id="ok" role="status"><b>Заявка не отправилась.</b> Скопируйте её и отправьте в Telegram:<pre id="txt"></pre><button class="btn o" type="button" id="cp">Копировать</button></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>© 2026 WebStudio — сайты, мобильные приложения, боты и AI-помощники</span><span>Ташкент, Узбекистан</span></div></footer>
+
+<script>
+{
+const ic={
+ web:'<path d="M3 5h18v14H3z"/><path d="M3 9h18"/>',
+ site:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>',
+ mob:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/>',
+ ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
+ fac:'<path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>`;
+
+document.getElementById('svc').innerHTML=[
+ ['web','Лендинг','Продающий одностраничный сайт: для рекламы, акции или одного продукта.'],
+ ['site','Корпоративный сайт','До 10 страниц: о компании, услуги, каталог, блог, контакты.'],
+ ['mob','Мобильные приложения','Приложения для Android и iOS: магазин, доставка, услуги.'],
+ ['bot','Telegram-боты','Боты для заказов, оплаты и опросов — от 300 тыс. сум, работают бесплатно.'],
+ ['ai','AI-помощники','Умный помощник на сайте и в Telegram отвечает клиентам 24/7.'],
+ ['fac','Цифровизация','Системы склада, производства и CRM для заводов и предприятий.']
+].map(([k,t,d])=>`<div>${svg(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+document.getElementById('prices').innerHTML=[
+ {t:'Лендинг',d:'Продающий одностраничный сайт',o:'1 500 000',n:'1 000 000',u:'сум',off:'−33%',sv:'Экономия 500 000 сум',f:['Современный дизайн','Адаптация под телефоны','Форма заявки с отправкой в Telegram','Подключение домена и хостинга','Готов за 3–5 дней']},
+ {t:'Большой сайт — 10 страниц',d:'Для компании или магазина',o:'4 000 000',n:'2 000 000',u:'сум',off:'−50%',sv:'Экономия 2 000 000 сум',hl:1,f:['До 10 страниц','Админ-панель — редактируете сами','Каталог или раздел услуг','SEO для Google и Яндекс','На узбекском и русском']},
+ {t:'Завод и предприятие',d:'Полная цифровизация',o:'от $1 500',n:'$500',u:'от',off:'−66%',sv:'Экономия $1 000',f:['Учёт склада и производства','CRM и контроль продаж','Дашборд для руководителя','Мобильное приложение для сотрудников','Обучение и поддержка']}
+].map(p=>`<div class="pc${p.hl?' hl':''}"><span class="off">${p.off}</span><h3>${p.t}</h3><div class="d">${p.d}</div><div class="old">${p.o}${p.u==='сум'?' сум':''}</div><div class="new">${p.u==='от'?'<small>от</small> ':''}${p.n}${p.u==='сум'?' <small>сум</small>':''}</div><span class="save">${p.sv}</span><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#aloqa">Заказать</a></div>`).join('');
+
+const web=(c,t)=>`<div class="mini"><div class="b"><i></i><i></i><i></i></div><div class="c"><div class="h" style="background:${c}">${t}<i></i></div><div class="r"><span></span><span></span><span></span></div></div></div>`;
+const app=(c,t)=>`<div class="ph"><div class="in"><div class="t" style="background:${c}">${t}</div><div class="bd"><span class="a"></span><span></span><span></span><span></span></div></div></div>`;
+const bot=(a,b,c)=>`<div class="chat"><div class="m">${a}</div><div class="m me">${b}</div><div class="m">${c}</div></div>`;
+const dash='<div class="dash"><div class="kp">Производство<b>98%</b></div><div class="kp">Склад<b>3 215</b></div><div class="kp">Заказы<b>86</b></div><div class="ch"><i style="height:40%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:95%"></i></div></div>';
+
+const works=[
+ {g:'Сайты',bg:'#e9f2ef',s:web('#0b5d63','Стоматологическая клиника'),k:'Лендинг',t:'Стоматологическая клиника',d:'Онлайн-запись на приём, цены и врачи.'},
+ {g:'Сайты',bg:'#f6ece6',s:web('#b4532a','Ресторан национальной кухни'),k:'Корпоративный сайт',t:'Ресторан и доставка',d:'Меню, бронирование столов и заказы.'},
+ {g:'Сайты',bg:'#e8edf4',s:web('#26466d','Строительная компания'),k:'Сайт на 10 страниц',t:'Строительная компания',d:'Проекты, каталог квартир, калькулятор.'},
+ {g:'Приложения',bg:'#eef0e6',s:app('#3f6b2a','Fresh Market'),k:'Мобильное приложение',t:'Приложение продуктового магазина',d:'Каталог, корзина, оплата и отслеживание курьера.'},
+ {g:'Приложения',bg:'#f1e9f0',s:app('#7a2f5c','Beauty Salon'),k:'Мобильное приложение',t:'Салон красоты',d:'Запись к мастеру, напоминания, бонусы.'},
+ {g:'Боты',bg:'#e6f1f1',s:bot('Выберите из меню 🍕','Пицца, 2 шт.','Заказ принят! Доставим за 30 минут.'),k:'Telegram-бот · от 300 тыс. сум',t:'Бот для приёма заказов',d:'Для кафе: меню, корзина и уведомление курьеру.'},
+ {g:'AI-помощники',bg:'#ecebf3',s:bot('Здравствуйте! Я AI-помощник.','Какие условия кредита?','22% годовых, срок до 36 месяцев. Оставите заявку?'),k:'AI-помощник',t:'AI-оператор для клиентов',d:'Отвечает на вопросы на сайте и в Telegram 24/7.'},
+ {g:'Цифровизация',bg:'#e3ecec',s:dash,k:'Цифровизация',t:'Система для текстильной фабрики',d:'Склад, смены и контроль производства.'},
+ {g:'Боты',bg:'#f3efe4',s:bot('Часы работы: 9:00–18:00','Хочу записаться','Завтра в 10:30 свободно. Подтверждаете?'),k:'Telegram-бот · от 300 тыс. сум',t:'Бот для записи и очереди',d:'Автоматическая запись для клиник и салонов.'}
+];
+document.getElementById('prods').innerHTML=[
+ {id:'tezsot',c:'#11804f',k:'Платформа объявлений',t:'TezSot',u:'https://tezsot.eldorbtc.workers.dev/',d:'Собирает объявления из Telegram-каналов на одном сайте: авто, телефоны, недвижимость, одежда — всё ищется в одном месте.',f:['Размещение объявлений через Telegram-бота','12 категорий и поиск','Автоматическая сортировка объявлений с помощью AI']},
+ {id:'smmfollows',c:'#ff3d7a',k:'SMM-панель',t:'TrendUp',u:'https://smmfollows.eldorbtc.workers.dev/',d:'Подписчики, лайки и просмотры для Instagram, Telegram, TikTok и YouTube — вставьте ссылку, и заказ запустится сам.',f:['4 соцсети','Автоматические заказы и баланс','Калькулятор цены']},
+ {id:'texttovoise',c:'#5b3df5',k:'AI-озвучка',t:'Texttovoise',u:'https://texttovoise.eldorbtc.workers.dev/',d:'Превращает текст в естественную узбекскую речь: женский и мужской голос, 7 стилей, также русский и английский.',f:['Латиница и кириллица','Скачивание в формате WAV','20 слов бесплатно после регистрации']}
+].map(p=>`<article class="pr2"><div class="vis"><div class="dsk"><div class="bar"><i></i><i></i><i></i><s>${p.u.replace('https://','').replace(/\/$/,'')}</s></div><img src="img/${p.id}-d.jpg" alt="${p.t} — главная страница на компьютере" loading="lazy" width="1280" height="800"></div><div class="mob"><img src="img/${p.id}-m.jpg" alt="${p.t} — вид на телефоне" loading="lazy" width="780" height="1560"></div></div><div><span class="k" style="background:${p.c}">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="${p.u}" target="_blank" rel="noopener">Открыть сайт</a></div></article>`).join('');
+const cats=['Все',...new Set(works.map(w=>w.g))];
+let cur='Все';
+const fl=document.getElementById('filt'),gr=document.getElementById('grid');
+const draw=()=>{
+ fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ gr.innerHTML=works.filter(w=>cur==='Все'||w.g===cur).map(w=>`<article class="wk"><div class="shot" style="background:${w.bg}">${w.s}</div><div class="tx"><div class="k">${w.k}</div><h3>${w.t}</h3><p>${w.d}</p></div></article>`).join('');
+};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw();});
+draw();
+
+document.getElementById('steps').innerHTML=[
+ ['Заявка','Вы пишете — мы связываемся за 15 минут.'],
+ ['Договор','Чётко согласуем задачу, сроки и цену.'],
+ ['Разработка','Дизайн и программирование — показываем каждый этап.'],
+ ['Запуск','Сайт или приложение запускается, мы его поддерживаем.']
+].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const f=document.getElementById('f'),ok=document.getElementById('ok'),txt=document.getElementById('txt');
+const sb=document.getElementById('sb'),done=document.getElementById('done');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const d={name:v('n'),phone:v('p'),service:v('s'),comment:v('c'),website:v('hp'),lang:'ru'};
+ txt.textContent=`Имя: ${d.name}\nТелефон: ${d.phone}\nУслуга: ${d.service}${d.comment?'\nКомментарий: '+d.comment:''}`;
+ sb.disabled=true;sb.textContent='Отправляем...';ok.style.display='none';
+ let good=false;
+ try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});good=r.ok;}catch{}
+ sb.disabled=false;sb.textContent='Отправить заявку';
+ if(good){done.style.display='block';f.reset();}else ok.style.display='block';
+});
+document.getElementById('cp').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Скопировано';}catch{e.target.textContent='Скопируйте вручную';}
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+const mark=()=>document.querySelectorAll('section h2,section .sub,.pr2,.svc>div,.pc,.free,.wk,.steps>div,.ways a,form,.dig li,.dash,.ch').forEach((el,i)=>{if(!el.dataset.rv){el.dataset.rv=1;if(!el.matches('.ch'))el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);}});
+mark();
+new MutationObserver(mark).observe(document.getElementById('grid'),{childList:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.facts b').forEach(b=>{const t=b.textContent,m=t.match(/\d+/);if(!m)return;const n=+m[0];let k=0;const step=()=>{k=Math.min(1,k+1/45);b.textContent=t.replace(m[0],Math.round(n*k));if(k<1)requestAnimationFrame(step);};step();});
+else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+}
+</script>
+</body>
+</html>

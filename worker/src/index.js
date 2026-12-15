@@ -1,5 +1,6 @@
 import { botToken, setup, webhook } from './bot.js';
 import page from '../../site/index.html';
+import pageRu from '../../site/ru.html';
 import tezsot_d from '../../site/img/tezsot-d.jpg';
 import tezsot_m from '../../site/img/tezsot-m.jpg';
 import smmfollows_d from '../../site/img/smmfollows-d.jpg';
@@ -41,7 +42,7 @@ async function lead(request, env) {
 
   const time = new Date().toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent' });
   const text = [
-    '🆕 Saytdan yangi ariza',
+    d.lang === 'ru' ? '🆕 Saytdan yangi ariza (🇷🇺 ruscha sahifa)' : '🆕 Saytdan yangi ariza',
     '',
     `👤 Ism: ${name}`,
     `📞 Telefon: ${phone}`,
@@ -71,6 +72,8 @@ export default {
     if (url.pathname === '/api/lead') return lead(request, env);
     const img = IMG[url.pathname];
     if (img) return new Response(img, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } });
+    if (url.pathname === '/ru' || url.pathname === '/ru/')
+      return new Response(pageRu, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     if (url.pathname === '/' || url.pathname === '/index.html')
       return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     return new Response('Topilmadi', { status: 404 });
