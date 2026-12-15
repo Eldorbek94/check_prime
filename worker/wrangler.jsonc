@@ -1,0 +1,7 @@
+{
+  "name": "webstudio",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "vars": { "CHAT_ID": "5803761904" }
+  // BOT_TOKEN — secret (Cloudflare dashboard yoki `wrangler secret put BOT_TOKEN`)
+}

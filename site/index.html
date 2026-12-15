@@ -327,8 +327,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </select>
    </label>
    <label>Izoh<textarea id="c" placeholder="Loyihangiz haqida qisqacha"></textarea></label>
-   <button class="btn" type="submit">Ariza tayyorlash</button>
-   <div id="ok" role="status"><b>Arizangiz tayyor.</b> Uni nusxalab Telegram orqali yuboring:<pre id="txt"></pre><button class="btn o" type="button" id="cp">Nusxalash</button></div>
+   <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <button class="btn" type="submit" id="sb">Ariza yuborish</button>
+   <div id="done" role="status" style="display:none;background:var(--bg);border-radius:10px;padding:14px;font-size:15px"><b>Rahmat! Arizangiz qabul qilindi.</b> Tez orada siz bilan bog'lanamiz.</div>
+   <div id="ok" role="status"><b>Ariza yuborilmadi.</b> Uni nusxalab Telegram orqali yuboring:<pre id="txt"></pre><button class="btn o" type="button" id="cp">Nusxalash</button></div>
   </form>
  </div>
 </section>
@@ -397,11 +399,17 @@ document.getElementById('steps').innerHTML=[
 ].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),txt=document.getElementById('txt');
-f.addEventListener('submit',e=>{
+const sb=document.getElementById('sb'),done=document.getElementById('done');
+f.addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- txt.textContent=`Ism: ${v('n')}\nTelefon: ${v('p')}\nXizmat: ${v('s')}${v('c')?'\nIzoh: '+v('c'):''}`;
- ok.style.display='block';
+ const d={name:v('n'),phone:v('p'),service:v('s'),comment:v('c'),website:v('hp')};
+ txt.textContent=`Ism: ${d.name}\nTelefon: ${d.phone}\nXizmat: ${d.service}${d.comment?'\nIzoh: '+d.comment:''}`;
+ sb.disabled=true;sb.textContent='Yuborilmoqda...';ok.style.display='none';
+ let good=false;
+ try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});good=r.ok;}catch{}
+ sb.disabled=false;sb.textContent='Ariza yuborish';
+ if(good){done.style.display='block';f.reset();}else ok.style.display='block';
 });
 document.getElementById('cp').addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Nusxalandi';}catch{e.target.textContent='Qo\'lda nusxalang';}
