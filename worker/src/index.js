@@ -1,4 +1,18 @@
 import page from '../../site/index.html';
+import tezsot_d from '../../site/img/tezsot-d.jpg';
+import tezsot_m from '../../site/img/tezsot-m.jpg';
+import smmfollows_d from '../../site/img/smmfollows-d.jpg';
+import smmfollows_m from '../../site/img/smmfollows-m.jpg';
+import texttovoise_d from '../../site/img/texttovoise-d.jpg';
+import texttovoise_m from '../../site/img/texttovoise-m.jpg';
+const IMG = {
+  '/img/tezsot-d.jpg': tezsot_d,
+  '/img/tezsot-m.jpg': tezsot_m,
+  '/img/smmfollows-d.jpg': smmfollows_d,
+  '/img/smmfollows-m.jpg': smmfollows_m,
+  '/img/texttovoise-d.jpg': texttovoise_d,
+  '/img/texttovoise-m.jpg': texttovoise_m,
+};
 
 // Saytdagi ariza formasini Telegram botga yuboradi.
 // Kerakli sozlamalar: BOT_TOKEN (secret), CHAT_ID (arizalar keladigan chat).
@@ -52,6 +66,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/lead') return lead(request, env);
+    const img = IMG[url.pathname];
+    if (img) return new Response(img, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } });
     if (url.pathname === '/' || url.pathname === '/index.html')
       return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     return new Response('Topilmadi', { status: 404 });

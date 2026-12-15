@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veb-sayt yaratish xizmati</title>
-<meta name="claude:search" content="Veb-sayt yaratish xizmati uchun bir sahifali reklama sayti: xizmatlar, chegirmali narxlar, bajarilgan ishlardan namunalar, mobil ilovalar, Telegram botlar va AI yordamchilar. Iliq oq fon, yorqin to'q sariq, pushti va sariq rang bloklari, Unbounded shrifti va animatsiyalar, brauzer va telefon maketlari bilan bezatilgan. Landing page, korporativ sayt va zavodlarni raqamlashtirish narxlari ko'rsatilgan.">
+<meta name="claude:search" content="Veb-sayt yaratish xizmati uchun bir sahifali reklama sayti: xizmatlar, chegirmali narxlar, bajarilgan ishlardan namunalar, mobil ilovalar, Telegram botlar va AI yordamchilar. Iliq oq fon, yorqin to'q sariq, pushti va sariq rang bloklari, Unbounded shrifti va animatsiyalar, brauzer va telefon maketlari bilan bezatilgan. Landing page, korporativ sayt va zavodlarni raqamlashtirish narxlari ko'rsatilgan. Bizning mahsulotlar bo'limida TezSot, TrendUp va Texttovoise saytlarining kompyuter va telefondagi skrinshotlari bor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -222,6 +222,34 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--hot),
 .ch.in i{transform:none}
 .steps div{border-top:4px solid;border-image:linear-gradient(90deg,var(--teal),var(--hot)) 1}
 .wk:hover{box-shadow:0 20px 40px -20px rgba(242,68,29,.5)}
+
+/* mahsulotlar */
+.prods{display:grid;gap:90px}
+.pr2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:center}
+.pr2:nth-child(even) .vis{order:2}
+.vis{position:relative;padding:0 10% 60px 0}
+.dsk{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--rule);box-shadow:0 40px 70px -30px rgba(43,17,69,.45)}
+.dsk .bar{background:var(--teal2)}
+.dsk img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.mob{position:absolute;right:0;bottom:0;width:30%;background:#1d1230;border-radius:30px;padding:7px;box-shadow:0 30px 50px -18px rgba(0,0,0,.55);animation:fl 6s ease-in-out infinite}
+.mob img{display:block;width:100%;height:auto;aspect-ratio:390/780;object-fit:cover;object-position:top;border-radius:24px}
+.pr2 .k{display:inline-block;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;color:#fff;margin-bottom:14px}
+.pr2 h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:12px}
+.pr2 p{color:var(--mut);font-size:17px}
+.pr2 ul{padding:0;list-style:none;display:grid;gap:8px;margin:16px 0 24px}
+.pr2 li{padding-left:26px;position:relative}
+.pr2 li:before{content:"";position:absolute;left:0;top:7px;width:13px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+@media(max-width:900px){.pr2{grid-template-columns:minmax(0,1fr);gap:28px}.pr2:nth-child(even) .vis{order:0}}
+/* katta chegirmalar */
+.tag{font-size:clamp(16px,2vw,20px);padding:10px 20px;font-weight:800}
+.pc .off{top:-30px;right:12px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 21px Unbounded,sans-serif;background:var(--hot);box-shadow:0 10px 24px -8px rgba(255,45,135,.7);transform:rotate(-10deg)}
+.pc{padding-top:40px}
+.old{font-size:22px;font-weight:700;text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.save{display:inline-block;background:var(--sun);color:#1d1230;font-weight:800;padding:6px 12px;border-radius:8px;font-size:15px;margin-top:4px;width:max-content}
+.dig .pr span{font-size:20px;padding:8px 16px;font-weight:800;animation:pl 2s ease-in-out infinite}
+.dig .pr s{font-size:26px;text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.sale{background:var(--hot);color:#fff;text-align:center;padding:18px 20px;font:800 clamp(18px,2.6vw,28px)/1.2 Unbounded,sans-serif}
+.sale b{color:var(--sun)}
 </style>
 </head>
 <body>
@@ -232,6 +260,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--hot),
   <nav>
    <a href="#xizmatlar">Xizmatlar</a>
    <a href="#narxlar">Narxlar</a>
+   <a href="#mahsulotlar">Mahsulotlar</a>
    <a href="#ishlar">Ishlarimiz</a>
    <a href="#raqamlashtirish">Raqamlashtirish</a>
    <a href="#aloqa">Aloqa</a>
@@ -290,6 +319,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--hot),
  </div>
 </section>
 
+<div class="sale">CHEGIRMA: Landing page <b>1 mln</b> · 10 sahifali sayt <b>−50%</b> · Raqamlashtirish <b>$500 dan</b></div>
 <section id="narxlar" class="band">
  <div class="w">
   <h2>Narxlar — hozir chegirmada</h2>
@@ -301,6 +331,14 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--hot),
    <a class="btn" href="#aloqa">Bot buyurtma qilish</a>
   </div>
   <p class="note">Narxlar so'mda, raqamlashtirish — AQSh dollarida. Yakuniy narx loyiha hajmiga qarab kelishiladi.</p>
+ </div>
+</section>
+
+<section id="mahsulotlar">
+ <div class="w">
+  <h2>Bizning mahsulotlar</h2>
+  <p class="sub">O'zimiz yaratgan va ishlab turgan loyihalar — kompyuterda ham, telefonda ham.</p>
+  <div class="prods" id="prods"></div>
  </div>
 </section>
 
@@ -403,10 +441,10 @@ document.getElementById('svc').innerHTML=[
 ].map(([k,t,d])=>`<div>${svg(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
 
 document.getElementById('prices').innerHTML=[
- {t:'Landing page',d:'Bitta sahifali sotuvchi sayt',o:'1 500 000',n:'1 000 000',u:"so'm",off:'−33%',f:['Zamonaviy dizayn','Mobilga moslashgan','Ariza formasi va Telegramga xabar','Domen va hostingga ulash','3–5 kunda tayyor']},
- {t:'Katta sayt — 10 sahifa',d:'Kompaniya yoki do\'kon uchun',o:'4 000 000',n:'2 000 000',u:"so'm",off:'−50%',hl:1,f:['10 tagacha sahifa','Admin panel — o\'zingiz tahrirlaysiz','Katalog yoki xizmatlar bo\'limi','SEO — Google va Yandex uchun','Uz / Ru tillarda']},
- {t:'Zavod va korxona',d:'To\'liq raqamlashtirish',o:'$1 500 dan',n:'$500',u:'dan',off:'−66%',f:['Ombor va ishlab chiqarish hisobi','CRM va sotuv nazorati','Rahbar uchun dashboard','Xodimlar uchun mobil ilova','O\'qitish va qo\'llab-quvvatlash']}
-].map(p=>`<div class="pc${p.hl?' hl':''}"><span class="off">${p.off}</span><h3>${p.t}</h3><div class="d">${p.d}</div><div class="old">${p.o}${p.u==="so'm"?" so'm":''}</div><div class="new">${p.n} <small>${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#aloqa">Buyurtma berish</a></div>`).join('');
+ {t:'Landing page',d:'Bitta sahifali sotuvchi sayt',o:'1 500 000',n:'1 000 000',u:"so'm",off:'−33%',sv:"500 000 so'm tejaysiz",f:['Zamonaviy dizayn','Mobilga moslashgan','Ariza formasi va Telegramga xabar','Domen va hostingga ulash','3–5 kunda tayyor']},
+ {t:'Katta sayt — 10 sahifa',d:'Kompaniya yoki do\'kon uchun',o:'4 000 000',n:'2 000 000',u:"so'm",off:'−50%',sv:"2 000 000 so'm tejaysiz",hl:1,f:['10 tagacha sahifa','Admin panel — o\'zingiz tahrirlaysiz','Katalog yoki xizmatlar bo\'limi','SEO — Google va Yandex uchun','Uz / Ru tillarda']},
+ {t:'Zavod va korxona',d:'To\'liq raqamlashtirish',o:'$1 500 dan',n:'$500',u:'dan',off:'−66%',sv:'$1 000 tejaysiz',f:['Ombor va ishlab chiqarish hisobi','CRM va sotuv nazorati','Rahbar uchun dashboard','Xodimlar uchun mobil ilova','O\'qitish va qo\'llab-quvvatlash']}
+].map(p=>`<div class="pc${p.hl?' hl':''}"><span class="off">${p.off}</span><h3>${p.t}</h3><div class="d">${p.d}</div><div class="old">${p.o}${p.u==="so'm"?" so'm":''}</div><div class="new">${p.n} <small>${p.u}</small></div><span class="save">${p.sv}</span><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#aloqa">Buyurtma berish</a></div>`).join('');
 
 const web=(c,t)=>`<div class="mini"><div class="b"><i></i><i></i><i></i></div><div class="c"><div class="h" style="background:${c}">${t}<i></i></div><div class="r"><span></span><span></span><span></span></div></div></div>`;
 const app=(c,t)=>`<div class="ph"><div class="in"><div class="t" style="background:${c}">${t}</div><div class="bd"><span class="a"></span><span></span><span></span><span></span></div></div></div>`;
@@ -424,6 +462,11 @@ const works=[
  {g:'Raqamlashtirish',bg:'#e3ecec',s:dash,k:'Raqamlashtirish',t:'Tekstil fabrikasi tizimi',d:'Ombor, smenalar va ishlab chiqarish nazorati.'},
  {g:'Botlar',bg:'#f3efe4',s:bot('Ish vaqti: 9:00–18:00','Navbatga yozilmoqchiman','Ertaga 10:30 bo\'sh. Tasdiqlaysizmi?'),k:'Telegram bot · bepul',t:'Navbat va yozilish boti',d:'Klinika va salonlar uchun avtomatik yozilish.'}
 ];
+document.getElementById('prods').innerHTML=[
+ {id:'tezsot',c:'#11804f',k:'E\'lonlar platformasi',t:'TezSot',u:'https://tezsot.eldorbtc.workers.dev/',d:'Telegram kanallardagi e\'lonlarni bitta saytga yig\'adi: mashina, telefon, uy, kiyim — hammasini bir joydan qidirish mumkin.',f:['Telegram bot orqali e\'lon joylash','12 ta kategoriya va qidiruv','AI yordamida e\'lonlarni avtomatik saralash']},
+ {id:'smmfollows',c:'#ff3d7a',k:'SMM panel',t:'TrendUp',u:'https://smmfollows.eldorbtc.workers.dev/',d:'Instagram, Telegram, TikTok va YouTube uchun obunachi, layk va ko\'rishlar — havolani qo\'ying, buyurtma o\'zi boshlanadi.',f:['4 ta ijtimoiy tarmoq','Avtomatik buyurtma va hisob','Narx kalkulyatori']},
+ {id:'texttovoise',c:'#5b3df5',k:'AI ovoz',t:'Texttovoise',u:'https://texttovoise.eldorbtc.workers.dev/',d:'Matnni tabiiy o\'zbekcha ovozga aylantiradi: ayol va erkak ovozi, 7 xil uslub, rus va ingliz tillari ham bor.',f:['Lotin va kirill yozuvi','WAV formatda yuklab olish','Ro\'yxatdan o\'tgach 20 so\'z bepul']}
+].map(p=>`<article class="pr2"><div class="vis"><div class="dsk"><div class="bar"><i></i><i></i><i></i><s>${p.u.replace('https://','').replace(/\/$/,'')}</s></div><img src="img/${p.id}-d.jpg" alt="${p.t} — kompyuterdagi bosh sahifa" loading="lazy" width="1280" height="800"></div><div class="mob"><img src="img/${p.id}-m.jpg" alt="${p.t} — telefondagi ko'rinishi" loading="lazy" width="780" height="1560"></div></div><div><span class="k" style="background:${p.c}">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="${p.u}" target="_blank" rel="noopener">Saytni ochish</a></div></article>`).join('');
 const cats=['Barchasi',...new Set(works.map(w=>w.g))];
 let cur='Barchasi';
 const fl=document.getElementById('filt'),gr=document.getElementById('grid');
@@ -458,7 +501,7 @@ document.getElementById('cp').addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Nusxalandi';}catch{e.target.textContent='Qo\'lda nusxalang';}
 });
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
-const mark=()=>document.querySelectorAll('section h2,section .sub,.svc>div,.pc,.free,.wk,.steps>div,.ways a,form,.dig li,.dash,.ch').forEach((el,i)=>{if(!el.dataset.rv){el.dataset.rv=1;if(!el.matches('.ch'))el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);}});
+const mark=()=>document.querySelectorAll('section h2,section .sub,.pr2,.svc>div,.pc,.free,.wk,.steps>div,.ways a,form,.dig li,.dash,.ch').forEach((el,i)=>{if(!el.dataset.rv){el.dataset.rv=1;if(!el.matches('.ch'))el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);}});
 mark();
 new MutationObserver(mark).observe(document.getElementById('grid'),{childList:true});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.facts b').forEach(b=>{const t=b.textContent,m=t.match(/\d+/);if(!m)return;const n=+m[0];let k=0;const step=()=>{k=Math.min(1,k+1/45);b.textContent=t.replace(m[0],Math.round(n*k));if(k<1)requestAnimationFrame(step);};step();});
