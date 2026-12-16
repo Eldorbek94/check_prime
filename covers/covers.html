@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000}
+.c{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+.b{position:absolute;border-radius:50%;filter:blur(110px)}
+.n{position:absolute;left:0;right:0;top:300px;text-align:center}
+.tag{display:inline-block;font:800 40px Manrope;padding:16px 34px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+h1{font:800 118px/1.02 Unbounded,sans-serif;margin:34px 60px 0;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.num{position:absolute;top:300px;right:70px;font:800 44px Unbounded;opacity:.0}
+.h{position:absolute;left:0;right:0;bottom:300px;text-align:center;font:800 40px Manrope;opacity:.95}
+.ph{position:absolute;left:50%;width:400px;background:#120a1e;border-radius:56px;padding:14px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+.ph img{display:block;width:100%;border-radius:44px;aspect-ratio:390/700;object-fit:cover;object-position:top}
+/* 1 AI */
+.c1{background:#130b2e}
+.c1 .b1{width:800px;height:800px;background:#7b3cff;left:-200px;top:700px;opacity:.8}
+.c1 .b2{width:700px;height:700px;background:#ff2d87;right:-260px;top:1000px;opacity:.55}
+.c1 em{font-style:normal;background:linear-gradient(90deg,#b388ff,#ff6fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.core{position:absolute;left:50%;top:1010px;transform:translateX(-50%);width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#c9a8ff 18%,#7b3cff 50%,#2a0f63 78%);box-shadow:0 0 120px 30px rgba(123,60,255,.65),inset 0 0 60px rgba(255,255,255,.25);display:grid;place-items:center;font:800 150px Unbounded;color:#fff}
+.ring{position:absolute;left:50%;top:1240px;border:3px solid rgba(201,168,255,.45);border-radius:50%;transform:translate(-50%,-50%)}
+.chip{position:absolute;font:800 34px Manrope;background:#fff;color:#1d1230;padding:14px 24px;border-radius:22px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
+/* 2 voice */
+.c2{background:#2e1bb8}
+.c2 .b1{width:800px;height:800px;background:#00d2ff;left:-260px;top:900px;opacity:.55}
+.c2 .b2{width:700px;height:700px;background:#a855f7;right:-200px;top:400px;opacity:.7}
+.c2 em{font-style:normal;color:#7cf3ff}
+.c2 .h{bottom:270px}
+.wave{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;align-items:center;gap:12px;height:120px}
+.wave i{width:14px;border-radius:8px;background:#7cf3ff}
+/* 3 web */
+.c3{background:#f2441d}
+.c3 .b1{width:800px;height:800px;background:#ffc531;right:-260px;top:-100px;opacity:.85}
+.c3 .b2{width:700px;height:700px;background:#ff2d87;left:-300px;top:1100px;opacity:.6}
+.c3 em{font-style:normal;color:#ffe066}
+.brw{position:absolute;left:90px;top:1030px;width:640px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.brw .bar{height:46px;background:#f1e6dc;display:flex;gap:10px;align-items:center;padding:0 18px}
+.brw .bar i{width:14px;height:14px;border-radius:50%;background:#e46b5c}.brw .bar i:nth-child(2){background:#e7b84b}.brw .bar i:nth-child(3){background:#5cb87a}
+.brw .bar s{margin-left:14px;font:700 24px Manrope;color:#6b5a66;text-decoration:none}
+.brw img{display:block;width:100%;height:420px;object-fit:cover;object-position:top}
+.badge{position:absolute;right:80px;top:1040px;width:250px;height:250px;border-radius:50%;background:#ffe066;color:#1d1230;display:grid;place-items:center;text-align:center;font:800 46px/1.05 Unbounded;transform:rotate(10deg);box-shadow:0 20px 40px -14px rgba(0,0,0,.45)}
+.badge small{display:block;font:800 26px Manrope}
+</style></head><body>
+
+<div class="c c1" id="c1"><i class="b b1"></i><i class="b b2"></i>
+ <div class="n"><span class="tag">🤖 Sun'iy intellekt</span><h1><em>Bek AI</em> qanday yaratildi</h1></div>
+ <i class="ring" style="width:640px;height:640px"></i><i class="ring" style="width:820px;height:820px;opacity:.5"></i>
+ <div class="core">AI</div>
+ <span class="chip" style="left:90px;top:1000px">Salom! 👋</span>
+ <span class="chip" style="right:80px;top:1180px">Savolingiz?</span>
+ <span class="chip" style="left:120px;top:1420px">24/7 javob ✅</span>
+ <div class="h">@veb_raqamlash</div>
+</div>
+
+<div class="c c2" id="c2"><i class="b b1"></i><i class="b b2"></i>
+ <div class="n"><span class="tag">🎙 AI ovoz</span><h1>Matnni <em>ovozga</em> aylantiradi</h1></div>
+ <div class="ph" style="transform:translateX(-50%) rotate(4deg);top:880px;width:340px"><img src="texttovoise-m.jpg"></div>
+ <div class="wave" id="wv"></div>
+ <div class="h">O'zbek tilida · @veb_raqamlash</div>
+</div>
+
+<div class="c c3" id="c3"><i class="b b1"></i><i class="b b2"></i>
+ <div class="n"><span class="tag">💻 Web sayt</span><h1>Sayt yaratib <em>beramiz</em></h1></div>
+ <div class="brw"><div class="bar"><i></i><i></i><i></i><s>vebsayt.dev</s></div><img src="site-m.jpg"></div>
+ <div class="badge"><div>1–3<small>kunda tayyor</small></div></div>
+ <div class="h">vebsayt.dev · @veb_raqamlash</div>
+</div>
+<script>
+const w=document.getElementById('wv');w.innerHTML=Array.from({length:34},(_,i)=>`<i style="height:${30+Math.abs(Math.sin(i*0.7))*90}px"></i>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#170d1f;font-family:Manrope,sans-serif;color:#fff;position:relative}
+.bg{position:absolute;border-radius:50%;filter:blur(120px);animation:drift 28s linear both}
+.bg1{width:900px;height:900px;background:#f2441d;left:-300px;top:-200px;opacity:.55}
+.bg2{width:800px;height:800px;background:#ff2d87;right:-300px;top:900px;opacity:.45;animation-direction:reverse}
+.bg3{width:700px;height:700px;background:#ffc531;left:200px;top:1500px;opacity:.3}
+@keyframes drift{to{transform:translate(160px,120px) scale(1.2)}}
+.s{position:absolute;inset:0;opacity:0;animation:show var(--d) linear var(--t) both}
+@keyframes show{0%{opacity:0;transform:translateY(40px)}6%{opacity:1;transform:none}92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+.card{position:absolute;left:0;right:0;top:300px;text-align:center}
+.card b{display:inline-block;font:800 92px/1.05 Unbounded,sans-serif;padding:20px 40px;border-radius:28px;background:#fff;color:#1d1230;transform:rotate(-2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.card b em{font-style:normal;color:#f2441d}
+.sub{position:absolute;left:70px;right:70px;top:1250px;text-align:center;font:800 46px/1.3 Manrope;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.sub span{background:rgba(0,0,0,.45);padding:6px 16px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pan{position:absolute;left:90px;right:90px;top:560px;height:620px;background:#1f1430;border:2px solid #3a2a50;border-radius:36px;padding:40px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);font:500 34px/1.45 'JetBrains Mono',monospace;color:#e8dff2;overflow:hidden}
+.pan h4{font:700 28px 'JetBrains Mono';color:#ffc531;margin-bottom:22px;letter-spacing:.04em}
+.in{opacity:0;animation:pop .5s ease-out var(--x) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.bar{height:22px;border-radius:11px;background:#3a2a50;overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f2441d,#ffc531);transform-origin:left;animation:grow 1.2s ease-out var(--x) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.chips{position:absolute;left:70px;right:70px;top:620px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.chips span{font:700 36px 'JetBrains Mono';padding:16px 24px;border-radius:18px;background:#2a1a3d;border:2px solid #f2441d}
+.stamp{position:absolute;right:110px;top:880px;width:240px;height:240px;border-radius:50%;background:#ffc531;color:#1d1230;display:grid;place-items:center;font:800 70px/1 Unbounded;transform:rotate(12deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1) var(--x) both;box-shadow:0 20px 50px -10px rgba(255,197,49,.6)}
+@keyframes stamp{from{transform:rotate(12deg) scale(2.4);opacity:0}}
+.msg{max-width:82%;padding:22px 28px;border-radius:28px;font:700 36px/1.35 Manrope;margin-bottom:22px}
+.me{margin-left:auto;background:#f2441d;color:#fff;border-bottom-right-radius:8px}
+.th{background:#fff;color:#1d1230;border-bottom-left-radius:8px}
+.ring{position:absolute;left:50%;top:620px;width:520px;height:520px;transform:translateX(-50%);border-radius:50%;background:conic-gradient(#ffc531 var(--p),#3a2a50 0);display:grid;place-items:center;animation:fill 2s ease-out var(--x) both}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes fill{from{--p:0%}to{--p:100%}}
+.ring div{width:420px;height:420px;border-radius:50%;background:#170d1f;display:grid;place-items:center;text-align:center;font:800 64px/1.1 Unbounded}
+.ring small{display:block;font:700 30px Manrope;color:#c7b3bf}
+.gh{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#1d1230;border-radius:36px;padding:50px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.gh .n{font:800 150px/1 Unbounded;color:#f2441d}
+.gh p{font:700 36px Manrope;margin-top:10px}
+.big{position:absolute;left:0;right:0;top:560px;text-align:center}
+.big .k{display:inline-block;font:800 170px/1 Unbounded;color:#1d1230;background:#ffc531;padding:30px 60px;border-radius:40px;animation:pulse 1s ease-in-out var(--x) infinite;box-shadow:0 30px 70px -20px rgba(255,197,49,.7)}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.arrow{font:800 160px/1 Manrope;margin-top:40px;animation:bob .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(30px)}}
+.strike{position:relative;color:#ff8fb8}
+.strike:after{content:"";position:absolute;left:0;top:52%;height:5px;background:#ff2d87;width:100%;transform-origin:left;animation:grow .6s ease-out var(--x) both}
+.handle{position:absolute;left:0;right:0;top:1410px;text-align:center;font:800 34px Manrope;opacity:.85}
+</style></head><body>
+<i class="bg bg1"></i><i class="bg bg2"></i><i class="bg bg3"></i>
+
+<!-- 1 -->
+<div class="s" style="--t:0s;--d:3s">
+ <div class="card"><b>13 TA SKILL</b></div>
+ <div class="chips">
+  <span class="in" style="--x:.2s">/ig-reel</span><span class="in" style="--x:.3s">/ig-caption</span><span class="in" style="--x:.4s">/ig-plan</span>
+  <span class="in" style="--x:.5s">/ig-profile</span><span class="in" style="--x:.6s">/ig-story</span><span class="in" style="--x:.7s">/ig-dm</span>
+  <span class="in" style="--x:.8s">/ig-human</span><span class="in" style="--x:.9s">/ig-viral</span><span class="in" style="--x:1s">+5</span>
+ </div>
+ <div class="stamp" style="--x:1.2s">0<br>SO'M</div>
+ <div class="sub"><span>13 ta skill Instagram'ingizni yuritadi. Narxi: 0 so'm.</span></div>
+</div>
+<!-- 2 -->
+<div class="s" style="--t:3s;--d:3.4s">
+ <div class="card"><b>MEN <em>O'RNATDIM</em></b></div>
+ <div class="pan"><h4>CLAUDE</h4>
+  <div class="msg me in" style="--x:3.3s">github.com/.../instagram-agent-skill<br>Install this skill</div>
+  <div class="msg th in" style="--x:4.2s">✅ 13 ta skill o'rnatildi:<br>/ig-reel, /ig-caption, /ig-plan…</div>
+ </div>
+ <div class="sub"><span>Men o'rnatdim. Reels, caption, haftalik reja, hammasi Claude ichida.</span></div>
+</div>
+<!-- 3 -->
+<div class="s" style="--t:6.4s;--d:3.6s">
+ <div class="card"><b>3 TA HOOK <em>+ BALL</em></b></div>
+ <div class="pan"><h4>HOOK RANKING</h4>
+  <div class="in" style="--x:6.7s">50.6  13 ta skill… 0 so'm</div><div class="bar"><i style="--x:6.8s;width:51%"></i></div>
+  <div class="in" style="--x:7.2s">47.0  Reels, caption, reja…</div><div class="bar"><i style="--x:7.3s;width:47%"></i></div>
+  <div class="in" style="--x:7.7s">44.0  SMM menejerga…</div><div class="bar"><i style="--x:7.8s;width:44%"></i></div>
+ </div>
+ <div class="sub"><span>Bitta g'oya yozasiz. U 3 ta hook beradi va ballab chiqadi.</span></div>
+</div>
+<!-- 4 -->
+<div class="s" style="--t:10s;--d:3s">
+ <div class="card"><b>CAPTION <em>TEKSHIRUVI</em></b></div>
+ <div class="pan"><h4>WHAT THE FEED SHOWS</h4>
+  <div class="in" style="--x:10.3s;border:2px dashed #6b5a80;border-radius:16px;padding:18px;margin-bottom:26px">13 ta skill Instagram'ingizni<br>yuritadi. Bepul 👇 … ko'proq</div>
+  <div class="in" style="--x:11s"><span style="color:#3ecf8e">PASS</span>  LENGTH</div>
+  <div class="in" style="--x:11.3s"><span style="color:#3ecf8e">PASS</span>  FIRST LINE</div>
+  <div class="in" style="--x:11.6s"><span style="color:#3ecf8e">PASS</span>  HASHTAGS</div>
+ </div>
+ <div class="sub"><span>Caption'ni tekshiradi: "ko'proq"gacha nima ko'rinadi.</span></div>
+</div>
+<!-- 5 -->
+<div class="s" style="--t:13s;--d:3s">
+ <div class="card"><b>PROFIL: <em>100 BALL</em></b></div>
+ <div class="ring" style="--x:13.3s"><div>Bio<small>12 bo'lim · /100</small></div></div>
+ <div class="sub"><span>Profilingizga 100 balldan baho beradi, bio'ni qayta yozadi.</span></div>
+</div>
+<!-- 6 -->
+<div class="s" style="--t:16s;--d:3s">
+ <div class="card"><b>DIRECT <em>JAVOBLARI</em></b></div>
+ <div class="pan"><h4>DIRECT</h4>
+  <div class="msg th in" style="--x:16.3s">Narxi qancha?</div>
+  <div class="msg me in" style="--x:16.9s">Salom! Landing page 1 mln so'm, 1–3 kunda tayyor 🚀</div>
+  <div class="msg th in" style="--x:17.6s">Zo'r, yozaman 👍</div>
+ </div>
+ <div class="sub"><span>Direct va kommentlarga javobni ham yozib beradi.</span></div>
+</div>
+<!-- 7 -->
+<div class="s" style="--t:19s;--d:2.6s">
+ <div class="card"><b>AI IZLARI <em>YO'Q</em></b></div>
+ <div class="pan"><h4>HUMANIZER</h4>
+  <div class="in" style="--x:19.2s;font-size:40px">Sayt <span class="strike" style="--x:19.8s">—</span> tez<span class="strike" style="--x:20.1s"> va samarali yechim</span>.</div>
+  <div class="in" style="--x:20.4s;margin-top:40px;color:#3ecf8e">✓ 0 em dash · 0 AI so'z</div>
+ </div>
+ <div class="sub"><span>Matndan "AI yozgan" izlarini tozalaydi.</span></div>
+</div>
+<!-- 8 -->
+<div class="s" style="--t:21.6s;--d:2.6s">
+ <div class="card"><b>BEPUL · <em>MIT</em></b></div>
+ <div class="gh in" style="--x:21.8s"><div>⭐</div><div class="n">13K+</div><p>GitHub'da yulduz</p></div>
+ <div class="sub"><span>GitHub'da 13 mingdan ortiq yulduz. Pul so'ramaydi.</span></div>
+</div>
+<!-- 9 -->
+<div class="s" style="--t:24.2s;--d:3.8s">
+ <div class="card"><b>DIRECT'GA <em>YOZING</em></b></div>
+ <div class="big"><div class="k" style="--x:24.5s">SKILL</div><div class="arrow">👇</div></div>
+ <div class="sub"><span>Direct'ga "SKILL" deb yozing, linkni yuboraman. 13 ta skill sizniki.</span></div>
+</div>
+<div class="handle">@veb_raqamlash</div>
+<script>
+window.seek=t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});
+</script>
+</body></html>

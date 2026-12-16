@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ikkinchi miya — graf</title>
+<meta name="claude:search" content="Obsidian uslubidagi jonli bilim grafigi: biznes, mahsulotlar, texnologiyalar va dasturlash kursi eslatmalari nuqtalar va chiziqlar bilan bog'langan. Nuqtani bosib qo'shnilarini ko'rish, sudrab siljitish va guruh bo'yicha filtrlash mumkin. To'q fonda rangli tugunlar, ikkinchi miya (second brain) xaritasi.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1e1e24;color:#dcddde;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 16px;border-bottom:1px solid #2e2e36;background:#202027}
+h1{font-size:17px;margin:0;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:6px}
+.lg button{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3a3a44;background:#26262e;color:#dcddde;font:500 14px system-ui;cursor:pointer}
+.lg button[aria-pressed=false]{opacity:.4}
+.lg i{width:10px;height:10px;border-radius:50%}
+button:focus-visible{outline:2px solid #a88bfa;outline-offset:2px}
+#wrap{position:relative;flex:1}
+canvas{display:block;width:100%;height:100%;cursor:grab}
+#info{position:absolute;left:14px;bottom:14px;max-width:min(340px,calc(100% - 28px));background:#26262ee6;border:1px solid #3a3a44;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+#info b{font-size:16px}
+#hint{position:absolute;right:14px;bottom:14px;font-size:13px;color:#8b8b95}
+@media(max-width:600px){#hint{display:none}}
+</style></head><body>
+<header><h1>Ikkinchi miya</h1><div class="lg" id="lg"></div></header>
+<div id="wrap"><canvas id="c" aria-label="Eslatmalar grafigi"></canvas><div id="info" role="status"></div><button id="rs" type="button" style="position:absolute;right:14px;top:14px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #3a3a44;background:#26262e;color:#dcddde;cursor:pointer">Markazga</button><div id="hint">Nuqtani bosing · sudrang · g'ildirak bilan kattalashtiring</div></div>
+<script>
+{
+const D={"nodes": [{"id": "Bosh sahifa", "g": "hub"}, {"id": "WebStudio", "g": "biznes"}, {"id": "vebsayt.dev", "g": "sayt"}, {"id": "vebsaytyaratishbot", "g": "bot"}, {"id": "Narxlar", "g": "biznes"}, {"id": "Landing page", "g": "xizmat"}, {"id": "Korporativ sayt", "g": "xizmat"}, {"id": "Telegram bot xizmati", "g": "xizmat"}, {"id": "AI yordamchi xizmati", "g": "xizmat"}, {"id": "Raqamlashtirish", "g": "xizmat"}, {"id": "Mijozlar", "g": "biznes"}, {"id": "Buyurtmalar", "g": "biznes"}, {"id": "Reklama", "g": "marketing"}, {"id": "TezSot", "g": "mahsulot"}, {"id": "TrendUp", "g": "mahsulot"}, {"id": "Texttovoise", "g": "mahsulot"}, {"id": "Cloudflare Workers", "g": "tex"}, {"id": "Telegram botlar", "g": "tex"}, {"id": "AI", "g": "tex"}, {"id": "JavaScript", "g": "tex"}, {"id": "Ikkinchi miya", "g": "tex"}, {"id": "Dasturlash va AI kursi", "g": "kurs"}, {"id": "1-modul Kirish", "g": "kurs"}, {"id": "2-modul HTML va CSS", "g": "kurs"}, {"id": "3-modul JavaScript", "g": "kurs"}, {"id": "4-modul Git va hosting", "g": "kurs"}, {"id": "5-modul Telegram botlar", "g": "kurs"}, {"id": "6-modul Sun'iy intellekt", "g": "kurs"}, {"id": "7-modul Professional loyiha", "g": "kurs"}, {"id": "8-modul Pul topish", "g": "kurs"}, {"id": "G'oyalar", "g": "goya"}], "links": [{"s": "1-modul Kirish", "t": "Dasturlash va AI kursi"}, {"s": "1-modul Kirish", "t": "vebsayt.dev"}, {"s": "2-modul HTML va CSS", "t": "Dasturlash va AI kursi"}, {"s": "2-modul HTML va CSS", "t": "Landing page"}, {"s": "3-modul JavaScript", "t": "Dasturlash va AI kursi"}, {"s": "3-modul JavaScript", "t": "JavaScript"}, {"s": "4-modul Git va hosting", "t": "Cloudflare Workers"}, {"s": "4-modul Git va hosting", "t": "Dasturlash va AI kursi"}, {"s": "5-modul Telegram botlar", "t": "Cloudflare Workers"}, {"s": "5-modul Telegram botlar", "t": "Dasturlash va AI kursi"}, {"s": "5-modul Telegram botlar", "t": "Telegram botlar"}, {"s": "5-modul Telegram botlar", "t": "vebsaytyaratishbot"}, {"s": "6-modul Sun'iy intellekt", "t": "AI"}, {"s": "6-modul Sun'iy intellekt", "t": "Dasturlash va AI kursi"}, {"s": "6-modul Sun'iy intellekt", "t": "Ikkinchi miya"}, {"s": "7-modul Professional loyiha", "t": "Dasturlash va AI kursi"}, {"s": "7-modul Professional loyiha", "t": "WebStudio"}, {"s": "8-modul Pul topish", "t": "Dasturlash va AI kursi"}, {"s": "8-modul Pul topish", "t": "Mijozlar"}, {"s": "8-modul Pul topish", "t": "Narxlar"}, {"s": "AI", "t": "AI yordamchi xizmati"}, {"s": "AI", "t": "Bosh sahifa"}, {"s": "AI", "t": "Ikkinchi miya"}, {"s": "AI", "t": "Texttovoise"}, {"s": "AI", "t": "TezSot"}, {"s": "AI yordamchi xizmati", "t": "Narxlar"}, {"s": "AI yordamchi xizmati", "t": "WebStudio"}, {"s": "Bosh sahifa", "t": "Buyurtmalar"}, {"s": "Bosh sahifa", "t": "Cloudflare Workers"}, {"s": "Bosh sahifa", "t": "Dasturlash va AI kursi"}, {"s": "Bosh sahifa", "t": "G'oyalar"}, {"s": "Bosh sahifa", "t": "Ikkinchi miya"}, {"s": "Bosh sahifa", "t": "JavaScript"}, {"s": "Bosh sahifa", "t": "Mijozlar"}, {"s": "Bosh sahifa", "t": "Reklama"}, {"s": "Bosh sahifa", "t": "Telegram botlar"}, {"s": "Bosh sahifa", "t": "Texttovoise"}, {"s": "Bosh sahifa", "t": "TezSot"}, {"s": "Bosh sahifa", "t": "TrendUp"}, {"s": "Bosh sahifa", "t": "WebStudio"}, {"s": "Buyurtmalar", "t": "Mijozlar"}, {"s": "Buyurtmalar", "t": "Narxlar"}, {"s": "Cloudflare Workers", "t": "Telegram botlar"}, {"s": "Cloudflare Workers", "t": "Texttovoise"}, {"s": "Cloudflare Workers", "t": "TezSot"}, {"s": "Cloudflare Workers", "t": "TrendUp"}, {"s": "Cloudflare Workers", "t": "vebsayt.dev"}, {"s": "Cloudflare Workers", "t": "vebsaytyaratishbot"}, {"s": "Dasturlash va AI kursi", "t": "G'oyalar"}, {"s": "Dasturlash va AI kursi", "t": "TezSot"}, {"s": "Dasturlash va AI kursi", "t": "vebsayt.dev"}, {"s": "G'oyalar", "t": "Mijozlar"}, {"s": "G'oyalar", "t": "TezSot"}, {"s": "JavaScript", "t": "TrendUp"}, {"s": "Korporativ sayt", "t": "Narxlar"}, {"s": "Korporativ sayt", "t": "WebStudio"}, {"s": "Landing page", "t": "Narxlar"}, {"s": "Landing page", "t": "WebStudio"}, {"s": "Mijozlar", "t": "Reklama"}, {"s": "Mijozlar", "t": "WebStudio"}, {"s": "Mijozlar", "t": "vebsaytyaratishbot"}, {"s": "Narxlar", "t": "Raqamlashtirish"}, {"s": "Narxlar", "t": "Telegram bot xizmati"}, {"s": "Narxlar", "t": "WebStudio"}, {"s": "Narxlar", "t": "vebsayt.dev"}, {"s": "Raqamlashtirish", "t": "WebStudio"}, {"s": "Reklama", "t": "WebStudio"}, {"s": "Reklama", "t": "vebsayt.dev"}, {"s": "Reklama", "t": "vebsaytyaratishbot"}, {"s": "Telegram bot xizmati", "t": "Telegram botlar"}, {"s": "Telegram bot xizmati", "t": "WebStudio"}, {"s": "Telegram botlar", "t": "TezSot"}, {"s": "Telegram botlar", "t": "vebsaytyaratishbot"}, {"s": "Texttovoise", "t": "vebsayt.dev"}, {"s": "TezSot", "t": "vebsayt.dev"}, {"s": "TrendUp", "t": "vebsayt.dev"}, {"s": "WebStudio", "t": "vebsayt.dev"}, {"s": "WebStudio", "t": "vebsaytyaratishbot"}, {"s": "vebsayt.dev", "t": "vebsaytyaratishbot"}]};
+const G={hub:['Bosh sahifa','#a88bfa'],biznes:['Biznes','#ff7a45'],sayt:['Sayt','#ff7a45'],bot:['Bot','#ff7a45'],xizmat:['Xizmatlar','#ffb347'],marketing:['Reklama','#ff5c9a'],mahsulot:['Mahsulotlar','#3ecf8e'],tex:['Texnologiyalar','#4aa3ff'],kurs:['Kurs','#f5d547'],goya:["G'oyalar",'#c084fc']};
+const grp=g=>['sayt','bot'].includes(g)?'biznes':g;
+const on={};Object.values(G).forEach(([n])=>on[n]=true);
+const nodes=D.nodes.map((n,i)=>({...n,x:Math.cos(i)*200*Math.random(),y:Math.sin(i)*200*Math.random(),vx:0,vy:0,deg:0}));
+const by={};nodes.forEach(n=>by[n.id]=n);
+const links=D.links.map(l=>({s:by[l.s],t:by[l.t]}));
+links.forEach(l=>{l.s.deg++;l.t.deg++;});
+const nb={};links.forEach(l=>{(nb[l.s.id]??=new Set).add(l.t.id);(nb[l.t.id]??=new Set).add(l.s.id);});
+const lg=document.getElementById('lg');
+const cats=[...new Set(nodes.map(n=>G[grp(n.g)][0]))];
+lg.innerHTML=cats.map(c=>{const col=Object.values(G).find(v=>v[0]===c)[1];return `<button type="button" aria-pressed="true" data-c="${c}"><i style="background:${col}"></i>${c}</button>`}).join('');
+lg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.c]=!on[b.dataset.c];b.setAttribute('aria-pressed',on[b.dataset.c]);heat=1;});
+const vis=n=>on[G[grp(n.g)][0]];
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),info=document.getElementById('info');
+let W,H,dpr,k=1,ox=0,oy=0,sel=null,hov=null,drag=null,pan=null,heat=1;
+const size=()=>{dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const r=n=>4+Math.sqrt(n.deg)*2.6;
+const step=()=>{
+ const vs=nodes.filter(vis);
+ for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const a=vs[i],b=vs[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+.01;const f=7000/d2;const d=Math.sqrt(d2);dx/=d;dy/=d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;}
+ links.forEach(l=>{if(!vis(l.s)||!vis(l.t))return;const dx=l.t.x-l.s.x,dy=l.t.y-l.s.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-130)*.01;l.s.vx+=dx/d*f;l.s.vy+=dy/d*f;l.t.vx-=dx/d*f;l.t.vy-=dy/d*f;});
+ vs.forEach(n=>{n.vx-=n.x*.004;n.vy-=n.y*.004;if(n!==drag){n.x+=n.vx*heat;n.y+=n.vy*heat;}n.vx*=.6;n.vy*=.6;});
+ heat=Math.max(.02,heat*.992);
+};
+const focus=()=>sel||hov;
+const draw=()=>{
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ cx.translate(W/2+ox,H/2+oy);cx.scale(k,k);
+ const f=focus(),near=f?nb[f.id]||new Set():null;
+ const lit=n=>!f||n===f||near.has(n.id);
+ links.forEach(l=>{if(!vis(l.s)||!vis(l.t))return;const a=f&&(l.s===f||l.t===f);cx.strokeStyle=a?'#a88bfa':(f?'#ffffff10':'#ffffff26');cx.lineWidth=(a?1.6:1)/k;cx.beginPath();cx.moveTo(l.s.x,l.s.y);cx.lineTo(l.t.x,l.t.y);cx.stroke();});
+ nodes.forEach(n=>{if(!vis(n))return;cx.globalAlpha=lit(n)?1:.18;cx.fillStyle=G[grp(n.g)][1];cx.beginPath();cx.arc(n.x,n.y,r(n),0,7);cx.fill();
+  if(n===f){cx.strokeStyle='#fff';cx.lineWidth=2/k;cx.stroke();}
+  if(k>.8||n.deg>5||lit(n)&&f){cx.fillStyle='#dcddde';cx.font=`${(n===f?14:12)/k}px system-ui`;cx.textAlign='center';cx.fillText(n.id,n.x,n.y+r(n)+13/k);}
+ });cx.globalAlpha=1;
+};
+let user=false;
+const fit=()=>{if(user)return;const vs=nodes.filter(vis);if(!vs.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;vs.forEach(n=>{a=Math.min(a,n.x);b=Math.max(b,n.x);c=Math.min(c,n.y);d=Math.max(d,n.y);});const t=Math.min((W-60)/(b-a+160),(H-60)/(d-c+60),2);k+=(t-k)*.1;ox+=(-(a+b)/2*k-ox)*.1;oy+=(-(c+d)/2*k-oy)*.1;};
+const loop=()=>{step();fit();draw();requestAnimationFrame(loop);};
+const pt=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left-W/2-ox)/k,y:(e.clientY-b.top-H/2-oy)/k};};
+const hit=p=>nodes.filter(vis).find(n=>(n.x-p.x)**2+(n.y-p.y)**2<(r(n)+5/k)**2);
+const show=n=>{if(!n){info.style.display='none';return;}info.style.display='block';const ns=[...(nb[n.id]||[])];info.innerHTML='';const b=document.createElement('b');b.textContent=n.id;const p=document.createElement('div');p.textContent=G[grp(n.g)][0]+' · '+ns.length+' ta bog\'lanish';const q=document.createElement('div');q.style.color='#a0a0aa';q.textContent=ns.join(' · ');info.append(b,p,q);};
+let moved=false,down=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=pt(e);const n=hit(p);moved=false;down={x:e.clientX,y:e.clientY};if(n){drag=n;heat=Math.max(heat,.4);}else{pan={x:e.clientX-ox,y:e.clientY-oy};user=true;}});
+cv.addEventListener('pointermove',e=>{const p=pt(e);if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)moved=true;if(drag){drag.x=p.x;drag.y=p.y;}else if(pan){ox=e.clientX-pan.x;oy=e.clientY-pan.y;}else{hov=hit(p)||null;cv.style.cursor=hov?'pointer':'grab';}});
+cv.addEventListener('pointerup',e=>{const p=pt(e);if(!moved){const n=hit(p);sel=n&&n!==sel?n:null;show(sel);}drag=null;pan=null;down=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();user=true;const z=Math.exp(-e.deltaY*.0015);const nk=Math.min(4,Math.max(.3,k*z));const b=cv.getBoundingClientRect();const mx=e.clientX-b.left-W/2,my=e.clientY-b.top-H/2;ox=mx-(mx-ox)*nk/k;oy=my-(my-oy)*nk/k;k=nk;},{passive:false});
+document.getElementById('rs').addEventListener('click',()=>{user=false;});
+loop();
+}
+</script></body></html>
